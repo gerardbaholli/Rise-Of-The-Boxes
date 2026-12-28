@@ -1,4 +1,4 @@
-using Cinemachine;
+
 using Services;
 using System;
 using UnityEngine;
@@ -12,7 +12,7 @@ public class GameManager : MonoRegistrable
     private GridSystem gridSystem;
     private BulletManager bulletManager;
 
-    [SerializeField] private CinemachineVirtualCamera virtualCamera;
+    [SerializeField] private Unity.Cinemachine.CinemachineVirtualCamera virtualCamera;
 
     private Transform activeColumnTransform;
 
