@@ -38,6 +38,16 @@ namespace Services
             Services[typeof(TService)] = service;
         }
 
+        /// <summary>Removes the service, unless another instance has replaced it in the meantime.</summary>
+        public static void Unregister(IRegistrable service)
+        {
+            var serviceType = service.GetType();
+            if (Services.TryGetValue(serviceType, out var registered) && ReferenceEquals(registered, service))
+            {
+                Services.Remove(serviceType);
+            }
+        }
+
         public static TService Get<TService>(bool forced = false) where TService : IRegistrable, new()
         {
             var serviceType = typeof(TService);

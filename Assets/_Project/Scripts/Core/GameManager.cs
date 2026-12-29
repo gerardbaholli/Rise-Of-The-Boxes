@@ -2,11 +2,13 @@
 using Services;
 using System;
 using UnityEngine;
+using UnityEngine.SceneManagement;
 
 public class GameManager : MonoRegistrable
 {
     public event EventHandler OnNextStep;
     public event EventHandler OnActiveColumnChanged;
+    public event EventHandler OnGameOver;
     //public event EventHandler OnGameStateChanged;
 
     private GridSystem gridSystem;
@@ -26,7 +28,8 @@ public class GameManager : MonoRegistrable
     public enum GameState
     {
         Running,
-        Paused
+        Paused,
+        GameOver
     }
 
     private GameState gameState;
@@ -56,10 +59,29 @@ public class GameManager : MonoRegistrable
                 break;
             case GameState.Paused:
                 break;
+            case GameState.GameOver:
+                if (Input.GetKeyDown(KeyCode.R))
+                    RestartGame();
+                break;
         }
     }
 
     public GameState GetGameState() => gameState;
+
+    public void TriggerGameOver()
+    {
+        if (gameState == GameState.GameOver)
+            return;
+
+        gameState = GameState.GameOver;
+        Debug.Log("Game over! Press R to restart.");
+        OnGameOver?.Invoke(this, EventArgs.Empty);
+    }
+
+    public void RestartGame()
+    {
+        SceneManager.LoadScene(SceneManager.GetActiveScene().buildIndex);
+    }
 
     private void UpdateStep()
     {
@@ -127,14 +149,17 @@ public class GameManager : MonoRegistrable
 
     private void Bullet_OnCollisionStart(object sender, EventArgs e)
     {
-        gameState = GameState.Paused;
+        // A bullet still in flight must not override the game over.
+        if (gameState == GameState.Running)
+            gameState = GameState.Paused;
         //OnGameStateChanged?.Invoke(this, EventArgs.Empty);
     }
 
     private async void Bullet_OnCollisionEnd(object sender, EventArgs e)
     {
         await gridSystem.CompactGrid();
-        gameState = GameState.Running;
+        if (gameState == GameState.Paused)
+            gameState = GameState.Running;
         //OnGameStateChanged?.Invoke(this, EventArgs.Empty);
     }
 

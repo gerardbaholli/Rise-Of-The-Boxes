@@ -62,10 +62,19 @@ public class ColoredBullet : BaseBullet
             {
                 // Add new blob to grid
                 GridCell lowerFreeGridCell = gridSystem.GetLowerFreeGridCell(transform.position);
-                ColoredBlob newColoredBlob = Instantiate(coloredBlobPrefab, lowerFreeGridCell.GetTransform());
 
-                gridSystem.AddGridObjectToGridCell(newColoredBlob, lowerFreeGridCell);
-                newColoredBlob.SetColorMaterial(bulletColorMaterial);
+                if (lowerFreeGridCell == null)
+                {
+                    // The column is full: there is no room for the new blob
+                    gameManager.TriggerGameOver();
+                }
+                else
+                {
+                    ColoredBlob newColoredBlob = Instantiate(coloredBlobPrefab, lowerFreeGridCell.GetTransform());
+
+                    gridSystem.AddGridObjectToGridCell(newColoredBlob, lowerFreeGridCell);
+                    newColoredBlob.SetColorMaterial(bulletColorMaterial);
+                }
             }
 
 

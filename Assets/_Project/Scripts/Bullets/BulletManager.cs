@@ -35,7 +35,9 @@ public class BulletManager : MonoRegistrable
 
     private void LateUpdate()
     {
-        if (Input.GetKeyDown(KeyCode.Space) && !isBulletRunning)
+        bool isGameRunning = gameManager.GetGameState() == GameManager.GameState.Running;
+
+        if (Input.GetKeyDown(KeyCode.Space) && !isBulletRunning && isGameRunning)
         {
             ShootBullet();
         }

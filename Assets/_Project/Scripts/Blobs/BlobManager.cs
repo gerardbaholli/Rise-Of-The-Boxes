@@ -50,11 +50,30 @@ public class BlobManager : MonoRegistrable
 
     private void SpawnNewRow()
     {
+        if (IsTopRowOccupied())
+        {
+            gameManager.TriggerGameOver();
+            return;
+        }
+
         OnSpawnNewRow?.Invoke(this, EventArgs.Empty);
 
         MoveAllBlobsUp();
 
         SpawnBlobs();
+    }
+
+    private bool IsTopRowOccupied()
+    {
+        GridCell[,] gridCellArray = gridSystem.GetCellArray();
+
+        for (int x = 0; x < gridSystem.Width; x++)
+        {
+            if (!gridCellArray[x, gridSystem.Height - 1].IsFree())
+                return true;
+        }
+
+        return false;
     }
 
     private void SpawnBlobs()

@@ -282,16 +282,23 @@ public class GridSystem : MonoRegistrable
 
     private int GetColumnIndex(Vector3 worldPosition)
     {
+        // Nearest column on the horizontal plane: the bullet can be pushed slightly off its column by physics.
+        int nearestColumn = 0;
+        float minSqrDistance = float.MaxValue;
+
         for (int x = 0; x < Width; x++)
         {
-            if (Mathf.RoundToInt(gridCellArray[x, 0].GetPosition().x) == Mathf.RoundToInt(worldPosition.x) &&
-                Mathf.RoundToInt(gridCellArray[x, 0].GetPosition().z) == Mathf.RoundToInt(worldPosition.z))
+            Vector3 offset = gridCellArray[x, 0].GetPosition() - worldPosition;
+            offset.y = 0f;
+
+            if (offset.sqrMagnitude < minSqrDistance)
             {
-                return x;
+                minSqrDistance = offset.sqrMagnitude;
+                nearestColumn = x;
             }
         }
 
-        return -1;
+        return nearestColumn;
     }
 
     public GridCell GetLowerFreeGridCell(Vector3 worldPosition)
