@@ -66,7 +66,7 @@ public class GameManager : MonoRegistrable
                 UpdateActiveColumn();
                 break;
             case GameState.GameOver:
-                if (Input.GetKeyDown(KeyCode.R))
+                if (GameInput.RestartPressed)
                     RestartGame();
                 break;
         }

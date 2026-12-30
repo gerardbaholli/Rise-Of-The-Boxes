@@ -7,17 +7,11 @@ public class CameraController : MonoBehaviour
 
     private void Update()
     {
-        if (Input.GetKey(KeyCode.A))
-        {
-            float rotationAmount = 1 * rotationSpeed * Time.deltaTime;
-            transform.RotateAround(tower.transform.position, Vector3.up, rotationAmount);
-        }
+        // A turns one way (positive angle), D the other. A stick pushed halfway turns at half speed.
+        float rotationAmount = -GameInput.Rotation * rotationSpeed * Time.deltaTime;
 
-        if (Input.GetKey(KeyCode.D))
-        {
-            float rotationAmount = -1 * rotationSpeed * Time.deltaTime;
+        if (rotationAmount != 0f)
             transform.RotateAround(tower.transform.position, Vector3.up, rotationAmount);
-        }
     }
 
 }

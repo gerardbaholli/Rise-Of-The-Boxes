@@ -71,7 +71,7 @@ public class BulletManager : MonoRegistrable
     private void Update()
     {
         // One press is enough until the ball lands. Without a ball in flight it does nothing, so the next one is never dropped by mistake.
-        if (Input.GetKeyDown(KeyCode.Space) && isBulletRunning && currentBullet != null)
+        if (GameInput.FastFallPressed && isBulletRunning && currentBullet != null)
             currentBullet.StartFastFall(fastFallSpeed, lockColumnOnFastFall);
     }
 

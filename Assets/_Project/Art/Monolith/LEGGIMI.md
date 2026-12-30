@@ -5,7 +5,7 @@ Il nuovo aspetto di Rise Of The Boxes, in una scena a parte. La scena legge il g
 ## Provarla
 
 1. Apri `Assets/_Project/Scenes/MonolithScene`.
-2. Premi Play: la sfera parte da sola. A e D girano, Spazio fa scendere in fretta la sfera nella colonna scelta, R ricomincia dopo la fine.
+2. Premi Play: la sfera parte da sola. A e D girano, Spazio fa scendere in fretta la sfera nella colonna scelta, R ricomincia dopo la fine. Con il gamepad: levetta sinistra, tasto in basso (A su Xbox) e Start.
 
 La scena non è nella lista di build: per una build va aggiunta a mano.
 
@@ -18,6 +18,7 @@ La scena non è nella lista di build: per una build va aggiunta a mano.
 | Bordi scuri quando la torre è quasi piena | `Art/Monolith/Settings/Volume_Pericolo` |
 | Colori in gioco | `ScriptableObjects/Monolith/MonolithColoredMaterialListSO`: oggi tre, gli altri tre materiali sono già pronti in `Art/Monolith/Materials` |
 | Punti per gruppo e per riga | componente `ScoreKeeper`, nella scena |
+| Tasti e gamepad | `Settings/GameControls.inputactions` (doppio clic per aprirlo) |
 | Attesa tra una sfera e l'altra, velocità con Spazio | componente `BulletManager`, nella scena |
 | Schegge, segni di mira | componenti `ImpactDirector` e `MonolithDirector`, nella scena |
 
@@ -28,6 +29,7 @@ Valgono anche per `SampleScene`.
 - `GameManager`: l'intervallo di aggiornamento della colonna attiva si può regolare (resta 0,1 s; la scena nuova usa 0) e si può leggere il tempo del passo. Nell'Editor, R funziona anche se la scena non è nella lista di build.
 - Lancio automatico: `BulletManager` lancia da solo, `GameManager.HoldProgress` ferma sfere e righe durante le animazioni.
 - `BaseBullet` e `ColoredBullet`: una colonna più alta della sfera la ferma; su una colonna piena il colore giusto rompe il cubo in cima.
+- Comandi: il gioco usa il pacchetto Input System. `GameInput` legge i comandi per `CameraController`, `BulletManager` e `GameManager`. `GameControls.cs` lo scrive Unity da solo: non va modificato a mano.
 - `BlobManager`: si può leggere quanto manca alla prossima riga.
 - `BulletManager`: con la lista `previewColorList` il colore della sfera si estrae prima del lancio, così l'HUD mostra anche la prossima. Senza lista si estrae al lancio, come oggi.
 
@@ -43,6 +45,6 @@ URP con DirectX 11, Vulkan o Metal (shader model 4.5). Non funziona in WebGL 2.
 
 ## Tornare indietro
 
-Elimina le cartelle `Monolith` in `Art`, `Prefabs`, `ScriptableObjects` e `Scripts`, i file `Monolith*` in `Scripts/Editor`, `Scenes/MonolithScene` e, se non usi TextMesh Pro altrove, `Assets/TextMesh Pro`. Poi ripristina da git gli script del gioco.
+Elimina le cartelle `Monolith` in `Art`, `Prefabs`, `ScriptableObjects` e `Scripts`, i file `Monolith*` in `Scripts/Editor`, `Scenes/MonolithScene` e, se non usi TextMesh Pro altrove, `Assets/TextMesh Pro`. Poi ripristina da git gli script del gioco. Per togliere anche il nuovo sistema di comandi, ripristina pure `Packages` e `ProjectSettings/ProjectSettings.asset` ed elimina `GameControls` e `GameInput`.
 
 Caratteri: Jost e Marcellus, licenza SIL Open Font License 1.1 (`Art/Monolith/Fonts/OFL.txt`).
