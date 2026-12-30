@@ -219,12 +219,12 @@ namespace RiseOfTheBoxes.Monolith.EditorTools
             const float top = 850f;
             const float baseline = 873.5f;
 
-            Panel play = NewGroup("PlayHint", screen, new Area(60f, top, 280f, 34f), BottomLeft, 1f);
+            Panel play = NewGroup("PlayHint", screen, new Area(60f, top, 310f, 34f), BottomLeft, 1f);
             NewKey("KeyA", play, new Area(60f, top, 34f, 34f), "A");
             NewKey("KeyD", play, new Area(103f, top, 34f, 34f), "D");
             NewLabel("TurnLabel", play, HorizontalAlignmentOptions.Left, 146f, baseline, 34f, 20f, RegularFont, "gira");
             NewKey("KeySpace", play, new Area(200.09f, top, 80.8f, 34f), "Spazio");
-            NewLabel("LaunchLabel", play, HorizontalAlignmentOptions.Left, 289.89f, baseline, 50f, 20f, RegularFont, "lancia");
+            NewLabel("LaunchLabel", play, HorizontalAlignmentOptions.Left, 289.89f, baseline, 80f, 20f, RegularFont, "accelera");
             Assign(hud, "playHint", NeedComponent<CanvasGroup>(play.Rect.gameObject));
 
             // The prototype has a whole page here, with the final score and two buttons. This is its title and the key that works today.

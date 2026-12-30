@@ -180,11 +180,26 @@ namespace RiseOfTheBoxes.Monolith
                     spareRecords.Push(record);
                 else
                     pending.Add(record);
+
+                // At once, and not in LateUpdate: no new row can rise in the meantime.
+                if (record.Outcome == DropOutcome.Match)
+                    gameManager.HoldProgress(BreakDuration(record));
             }
             catch (Exception exception)
             {
                 Debug.LogException(exception, this);
             }
+        }
+
+        /// <summary>The whole animation: the wave through the group, the last block that breaks, the ones above that come down.</summary>
+        private static float BreakDuration(ImpactRecord record)
+        {
+            float wave = 0f;
+
+            foreach (float wait in record.LastWait)
+                wave = Mathf.Max(wave, wait);
+
+            return wave + CopyDuration + BlockView.FallDelay + BlockView.FallDuration;
         }
 
         private void LateUpdate()

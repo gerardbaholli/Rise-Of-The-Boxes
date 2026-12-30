@@ -13,6 +13,18 @@ public class BulletManager : MonoRegistrable
     [Tooltip("Facoltativo. Se assegnato, il colore della sfera viene estratto prima del lancio e si conosce anche quella successiva. Vuoto: colore estratto al lancio.")]
     [SerializeField] private ColoredMaterialListSO previewColorList;
 
+    [Tooltip("Secondi prima della prima sfera della partita.")]
+    [SerializeField] private float firstLaunchDelay = 1f;
+
+    [Tooltip("Secondi tra la fine di un impatto, animazione compresa, e la sfera successiva.")]
+    [SerializeField] private float launchDelay = 0.25f;
+
+    [Tooltip("Velocità della sfera dopo aver premuto Spazio, in celle al secondo. Più veloce di 25 potrebbe attraversare cubi e pavimento.")]
+    [SerializeField, Range(5f, 25f)] private float fastFallSpeed = 20f;
+
+    [Tooltip("Dopo Spazio la sfera resta nella sua colonna: girando si mira già con la prossima. Spento: la sfera segue ancora la colonna attiva.")]
+    [SerializeField] private bool lockColumnOnFastFall = true;
+
     private GridSystem gridSystem;
     private GameManager gameManager;
 
@@ -22,10 +34,12 @@ public class BulletManager : MonoRegistrable
     /// <summary>Colour of the ball after the current one. Null when no preview list is assigned.</summary>
     public Material NextBallMaterial { get; private set; }
 
-    /// <summary>True when Space would launch a ball right now.</summary>
-    public bool CanShoot => !isBulletRunning && gameManager != null && gameManager.GetGameState() == GameManager.GameState.Running;
+    /// <summary>True when nothing prevents the next launch.</summary>
+    public bool CanShoot => !isBulletRunning && gameManager != null && !gameManager.IsProgressHeld && gameManager.GetGameState() == GameManager.GameState.Running;
 
     private bool isBulletRunning = false;
+    private float launchTimer;
+    private BaseBullet currentBullet;
     //private bool isGamePaused = false;
 
     private void Awake()
@@ -37,6 +51,7 @@ public class BulletManager : MonoRegistrable
     {
         gridSystem = ServiceLocator.Get<GridSystem>();
         gameManager = ServiceLocator.Get<GameManager>();
+        launchTimer = firstLaunchDelay;
 
         //gameManager.OnGameStateChanged += GameManager_OnGameStateChanged;
 
@@ -53,12 +68,23 @@ public class BulletManager : MonoRegistrable
     //    isGamePaused = (gameManager.GetGameState() == GameManager.GameState.Paused);
     //}
 
+    private void Update()
+    {
+        // One press is enough until the ball lands. Without a ball in flight it does nothing, so the next one is never dropped by mistake.
+        if (Input.GetKeyDown(KeyCode.Space) && isBulletRunning && currentBullet != null)
+            currentBullet.StartFastFall(fastFallSpeed, lockColumnOnFastFall);
+    }
+
     private void LateUpdate()
     {
-        bool isGameRunning = gameManager.GetGameState() == GameManager.GameState.Running;
+        if (!CanShoot)
+            return;
 
-        if (Input.GetKeyDown(KeyCode.Space) && !isBulletRunning && isGameRunning)
+        launchTimer -= Time.deltaTime;
+
+        if (launchTimer <= 0f)
         {
+            launchTimer = launchDelay;
             ShootBullet();
         }
     }
@@ -92,6 +118,7 @@ public class BulletManager : MonoRegistrable
         bullet.OnCollisionStart += Bullet_OnCollisionStart; // ?
         bullet.OnCollisionEnd += Bullet_OnCollisionEnd;
         isBulletRunning = true;
+        currentBullet = bullet;
 
         OnBulletSpawned?.Invoke(this, bullet);
 
@@ -114,6 +141,7 @@ public class BulletManager : MonoRegistrable
     private void Bullet_OnCollisionEnd(object sender, EventArgs e)
     {
         isBulletRunning = false;
+        currentBullet = null;
         ((BaseBullet)sender).OnCollisionEnd -= Bullet_OnCollisionEnd;
     }
 }

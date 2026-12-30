@@ -11,8 +11,17 @@ public class BaseBullet : MonoBehaviour
 
     [SerializeField] protected Transform bulletVisual;
 
+    private Rigidbody bulletRigidbody;
+    private float fastFallSpeed;
+    private bool isColumnLocked;
+
     protected GridSystem gridSystem;
     protected GameManager gameManager;
+
+    protected virtual void Awake()
+    {
+        bulletRigidbody = GetComponent<Rigidbody>();
+    }
 
     protected virtual void Start()
     {
@@ -27,8 +36,28 @@ public class BaseBullet : MonoBehaviour
         Debug.LogError("StartingEffect not implemented!");
     }
 
+    /// <summary>Falls at this speed until it lands. With lockColumn it no longer follows the active column.</summary>
+    public void StartFastFall(float speed, bool lockColumn)
+    {
+        fastFallSpeed = speed;
+        isColumnLocked = lockColumn;
+    }
+
+    private void FixedUpdate()
+    {
+        if (fastFallSpeed <= 0f)
+            return;
+
+        Vector3 velocity = bulletRigidbody.linearVelocity;
+        velocity.y = -fastFallSpeed;
+        bulletRigidbody.linearVelocity = velocity;
+    }
+
     protected void GameManager_OnActiveColumnChanged(object sender, EventArgs e)
     {
+        if (isColumnLocked)
+            return;
+
         GridCell activeGridCell = gridSystem.GetGridCell(gameManager.GetActiveColumnTransform());
         GridCell gridCell = gridSystem.GetNearestGridCell(transform.position);
 

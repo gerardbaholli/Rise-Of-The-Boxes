@@ -24,6 +24,8 @@ public class GameManager : MonoRegistrable
     [SerializeField] private float updateActiveColumnTimerMax = 0.1f;
     private float updateActiveColumnTimer;
 
+    private float holdTimeLeft;
+
 
     public enum GameState
     {
@@ -51,6 +53,8 @@ public class GameManager : MonoRegistrable
 
     private void Update()
     {
+        holdTimeLeft = Mathf.Max(0f, holdTimeLeft - Time.deltaTime);
+
         switch (gameState)
         {
             case GameState.Running:
@@ -58,6 +62,8 @@ public class GameManager : MonoRegistrable
                 UpdateStep();
                 break;
             case GameState.Paused:
+                // The camera can turn while the blocks settle: the active column follows it.
+                UpdateActiveColumn();
                 break;
             case GameState.GameOver:
                 if (Input.GetKeyDown(KeyCode.R))
@@ -73,6 +79,12 @@ public class GameManager : MonoRegistrable
 
     /// <summary>Seconds left before the next step. It stands still while the game is paused.</summary>
     public float StepTimeLeft => Mathf.Max(0f, stepTimerMax - stepTimer);
+
+    /// <summary>True while an animation is holding the game: no ball is launched and no step passes.</summary>
+    public bool IsProgressHeld => holdTimeLeft > 0f;
+
+    /// <summary>Stops balls and new rows for this many seconds. With more than one request, the longest counts.</summary>
+    public void HoldProgress(float seconds) => holdTimeLeft = Mathf.Max(holdTimeLeft, seconds);
 
     public void TriggerGameOver()
     {
@@ -100,7 +112,7 @@ public class GameManager : MonoRegistrable
 
     private void UpdateStep()
     {
-        if (gameState == GameState.Running)
+        if (gameState == GameState.Running && !IsProgressHeld)
             stepTimer += Time.deltaTime;
 
         if (stepTimer > stepTimerMax)

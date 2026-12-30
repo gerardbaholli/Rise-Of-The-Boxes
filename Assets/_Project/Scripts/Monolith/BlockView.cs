@@ -10,8 +10,8 @@ namespace RiseOfTheBoxes.Monolith
     [DisallowMultipleComponent]
     public sealed class BlockView : MonoBehaviour
     {
-        private const float FallDuration = 0.25f;
-        private const float FallDelay = 0.06f;
+        public const float FallDuration = 0.25f;
+        public const float FallDelay = 0.06f;
         private const float SquashOnStack = -0.3f;
         private const float SpeedOnLanding = -2.2f;
         private const float Stiffness = 520f;

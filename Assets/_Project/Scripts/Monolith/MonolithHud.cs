@@ -15,7 +15,7 @@ namespace RiseOfTheBoxes.Monolith
     {
         private const int AttentionRow = 10;
         private const int CriticalRow = 12;
-        private const int LaunchesWithHint = 3;
+        private const int LaunchesWithHint = 5;
 
         private const float EntranceDelay = 0.5f;
         private const float EntranceDuration = 0.6f;
