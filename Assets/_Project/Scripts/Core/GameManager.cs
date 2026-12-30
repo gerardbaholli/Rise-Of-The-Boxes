@@ -21,7 +21,7 @@ public class GameManager : MonoRegistrable
     [SerializeField] private float stepTimerMax = 1.0f;
     private float stepTimer;
 
-    private float updateActiveColumnTimerMax = 0.1f;
+    [SerializeField] private float updateActiveColumnTimerMax = 0.1f;
     private float updateActiveColumnTimer;
 
 
@@ -68,6 +68,12 @@ public class GameManager : MonoRegistrable
 
     public GameState GetGameState() => gameState;
 
+    /// <summary>Seconds between two steps.</summary>
+    public float StepDuration => stepTimerMax;
+
+    /// <summary>Seconds left before the next step. It stands still while the game is paused.</summary>
+    public float StepTimeLeft => Mathf.Max(0f, stepTimerMax - stepTimer);
+
     public void TriggerGameOver()
     {
         if (gameState == GameState.GameOver)
@@ -80,6 +86,15 @@ public class GameManager : MonoRegistrable
 
     public void RestartGame()
     {
+#if UNITY_EDITOR
+        // A scene opened by hand that is not in the build list has no index: reload it from its path.
+        Scene activeScene = SceneManager.GetActiveScene();
+        if (activeScene.buildIndex < 0)
+        {
+            UnityEditor.SceneManagement.EditorSceneManager.LoadSceneInPlayMode(activeScene.path, new LoadSceneParameters(LoadSceneMode.Single));
+            return;
+        }
+#endif
         SceneManager.LoadScene(SceneManager.GetActiveScene().buildIndex);
     }
 

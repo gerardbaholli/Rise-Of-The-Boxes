@@ -15,6 +15,12 @@ public class BlobManager : MonoRegistrable
     private GridSystem gridSystem;
     private GameManager gameManager;
 
+    /// <summary>Seconds between two new rows, compaction pauses excluded.</summary>
+    public float RowInterval => gameManager == null ? 0f : (stepsRequiredToSpawnBlobs + 1) * gameManager.StepDuration;
+
+    /// <summary>Seconds left before the next row: equal to RowInterval right after a row, still while the game is paused.</summary>
+    public float TimeToNextRow => gameManager == null ? 0f : (stepsRequiredToSpawnBlobs - stepCounter) * gameManager.StepDuration + gameManager.StepTimeLeft;
+
     private void Awake()
     {
         ServiceLocator.Register(this);
