@@ -5,6 +5,8 @@ public class ColoredBullet : BaseBullet
     [SerializeField] private ColoredMaterialListSO coloredMaterialListSO;
     [SerializeField] private ColoredBlob coloredBlobPrefab;
 
+    private bool hasLanded = false;
+
     protected override void Start()
     {
         base.Start();
@@ -34,6 +36,11 @@ public class ColoredBullet : BaseBullet
 
     private void OnCollisionEnter(Collision collision)
     {
+        // The ball can touch two blocks in the same physics step, for example on a full column: only one landing counts.
+        if (hasLanded)
+            return;
+
+        hasLanded = true;
         CollisionEffect(collision);
     }
 
@@ -41,7 +48,7 @@ public class ColoredBullet : BaseBullet
     {
         base.CollisionEffect(collision);
 
-        BaseBlob collidedBlob = collision.gameObject.GetComponent<BaseBlob>();
+        BaseBlob collidedBlob = GetTopBlob(collision.gameObject.GetComponent<BaseBlob>());
 
         if (collidedBlob is ColoredBlob)
         {
@@ -82,6 +89,23 @@ public class ColoredBullet : BaseBullet
 
         CollisionEnd();
         DestroyBullet();
+    }
+
+    // The ball lands on the top of a column, whatever block it touched first.
+    private BaseBlob GetTopBlob(BaseBlob blob)
+    {
+        if (blob == null)
+            return null;
+
+        GridCell upGridCell = gridSystem.GetUpGridCell(blob.GetCurrentGridCell());
+
+        while (upGridCell != null && !upGridCell.IsFree())
+        {
+            blob = upGridCell.gridObject as BaseBlob;
+            upGridCell = gridSystem.GetUpGridCell(upGridCell);
+        }
+
+        return blob;
     }
 
 }

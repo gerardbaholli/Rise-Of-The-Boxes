@@ -11,8 +11,6 @@ public class BaseBullet : MonoBehaviour
 
     [SerializeField] protected Transform bulletVisual;
 
-    private Transform currentActiveColumn;
-
     protected GridSystem gridSystem;
     protected GameManager gameManager;
 
@@ -22,7 +20,6 @@ public class BaseBullet : MonoBehaviour
         gameManager = ServiceLocator.Get<GameManager>();
         
         gameManager.OnActiveColumnChanged += GameManager_OnActiveColumnChanged;
-        currentActiveColumn = gameManager.GetActiveColumnTransform();
     }
 
     public virtual void StartingEffect()
@@ -32,48 +29,32 @@ public class BaseBullet : MonoBehaviour
 
     protected void GameManager_OnActiveColumnChanged(object sender, EventArgs e)
     {
-        Transform prevActiveColumn = currentActiveColumn;
-        currentActiveColumn = gameManager.GetActiveColumnTransform();
-        Vector3 vectorMovement = (prevActiveColumn.position - currentActiveColumn.position);
+        GridCell activeGridCell = gridSystem.GetGridCell(gameManager.GetActiveColumnTransform());
+        GridCell gridCell = gridSystem.GetNearestGridCell(transform.position);
 
-        float dotProductVectorMovement = GetVectorDotProductFromCameraView(vectorMovement);
+        if (activeGridCell == null || gridCell == null)
+            return;
 
-        GridCell nearestGridCell = gridSystem.GetNearestGridCell(transform.position);
+        // The bullet follows the active column one column at a time, and stops in front of the first occupied cell.
+        int columnsToTheRight = (activeGridCell.X - gridCell.X + gridSystem.Width) % gridSystem.Width;
+        bool isGoingRight = columnsToTheRight <= gridSystem.Width / 2;
+        GridCell reachedGridCell = gridCell;
 
-        if (dotProductVectorMovement < 0)
+        while (reachedGridCell.X != activeGridCell.X)
         {
-            // Going right from camera view
-            GridCell rightGridCell = gridSystem.GetRightGridCell(nearestGridCell);
-            bool isRightGridCellFree = rightGridCell.gridObject is null;
+            GridCell nextGridCell = isGoingRight ? gridSystem.GetRightGridCell(reachedGridCell) : gridSystem.GetLeftGridCell(reachedGridCell);
 
-            if (!isRightGridCellFree)
-                return;
-        }
-        else if (dotProductVectorMovement > 0)
-        {
-            // Going left from camera view
-            GridCell leftGridCell = gridSystem.GetLeftGridCell(nearestGridCell);
-            bool isLeftGridCellFree = leftGridCell.gridObject is null;
+            if (!nextGridCell.IsFree())
+                break;
 
-            if (!isLeftGridCellFree)
-                return;
+            reachedGridCell = nextGridCell;
         }
 
-        float distance = vectorMovement.magnitude;
+        if (reachedGridCell == gridCell)
+            return;
 
-        if (distance < 2.0f)
-        {
-            Vector3 newPosition = new Vector3(currentActiveColumn.position.x, transform.position.y, currentActiveColumn.position.z);
-            transform.position = newPosition;
-        }
-
-    }
-
-    private float GetVectorDotProductFromCameraView(Vector3 vector)
-    {
-        Vector3 cameraRightVersor = Camera.main.transform.right;
-        float dotProduct = Vector3.Dot(vector, cameraRightVersor);
-        return dotProduct; // < 0 (left); < 0 (right);
+        Vector3 columnPosition = reachedGridCell.GetPosition();
+        transform.position = new Vector3(columnPosition.x, transform.position.y, columnPosition.z);
     }
 
     protected virtual void CollisionEffect(Collision collision)
