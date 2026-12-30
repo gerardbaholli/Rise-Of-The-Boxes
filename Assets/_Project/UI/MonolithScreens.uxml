@@ -1,0 +1,102 @@
+<ui:UXML xmlns:ui="UnityEngine.UIElements">
+    <ui:Style src="project://database/Assets/_Project/UI/MonolithScreens.uss" />
+    <ui:VisualElement name="screens" class="screens" picking-mode="Ignore">
+        <ui:VisualElement name="veil" class="veil" picking-mode="Ignore" />
+
+        <ui:VisualElement name="menuPage" class="page" picking-mode="Ignore">
+            <ui:VisualElement class="logo settle" picking-mode="Ignore" />
+            <ui:VisualElement class="list list--first settle settle--2" picking-mode="Ignore">
+                <ui:Button name="menuPlay" class="command"><ui:VisualElement class="mark" picking-mode="Ignore" /><ui:Label text="Gioca" picking-mode="Ignore" /></ui:Button>
+                <ui:Button name="menuSettings" class="command"><ui:VisualElement class="mark" picking-mode="Ignore" /><ui:Label text="Impostazioni" picking-mode="Ignore" /></ui:Button>
+                <ui:Button name="menuQuit" class="command"><ui:VisualElement class="mark" picking-mode="Ignore" /><ui:Label text="Esci" picking-mode="Ignore" /></ui:Button>
+            </ui:VisualElement>
+            <ui:VisualElement class="foot settle settle--3" picking-mode="Ignore">
+                <ui:Label text="Record personale" />
+                <ui:Label name="menuBest" text="0" class="foot__number" />
+            </ui:VisualElement>
+        </ui:VisualElement>
+
+        <ui:VisualElement name="pausePage" class="page" picking-mode="Ignore">
+            <ui:Label text="Pausa" class="title settle" />
+            <ui:VisualElement class="list settle settle--2" picking-mode="Ignore">
+                <ui:Button name="pauseResume" class="command"><ui:VisualElement class="mark" picking-mode="Ignore" /><ui:Label text="Riprendi" picking-mode="Ignore" /></ui:Button>
+                <ui:Button name="pauseRestart" class="command"><ui:VisualElement class="mark" picking-mode="Ignore" /><ui:Label text="Ricomincia" picking-mode="Ignore" /></ui:Button>
+                <ui:Button name="pauseSettings" class="command"><ui:VisualElement class="mark" picking-mode="Ignore" /><ui:Label text="Impostazioni" picking-mode="Ignore" /></ui:Button>
+                <ui:Button name="pauseMenu" class="command"><ui:VisualElement class="mark" picking-mode="Ignore" /><ui:Label text="Torna al menu" picking-mode="Ignore" /></ui:Button>
+            </ui:VisualElement>
+        </ui:VisualElement>
+
+        <ui:VisualElement name="settingsPage" class="page" picking-mode="Ignore">
+            <ui:Label text="Impostazioni" class="title settle" />
+            <ui:VisualElement class="settings settle settle--2" picking-mode="Ignore">
+                <ui:VisualElement name="musicSetting" class="setting" picking-mode="Ignore">
+                    <ui:VisualElement class="mark" picking-mode="Ignore" />
+                    <ui:VisualElement class="setting__head" picking-mode="Ignore">
+                        <ui:Label text="Volume musica" />
+                        <ui:Label name="musicValue" text="50" />
+                    </ui:VisualElement>
+                    <ui:SliderInt name="musicVolume" low-value="0" high-value="100" value="50" fill="true" class="volume" />
+                </ui:VisualElement>
+                <ui:VisualElement name="effectsSetting" class="setting" picking-mode="Ignore">
+                    <ui:VisualElement class="mark" picking-mode="Ignore" />
+                    <ui:VisualElement class="setting__head" picking-mode="Ignore">
+                        <ui:Label text="Volume effetti" />
+                        <ui:Label name="effectsValue" text="70" />
+                    </ui:VisualElement>
+                    <ui:SliderInt name="effectsVolume" low-value="0" high-value="100" value="70" fill="true" class="volume" />
+                </ui:VisualElement>
+                <ui:VisualElement name="qualitySetting" class="setting" picking-mode="Ignore">
+                    <ui:VisualElement class="mark" picking-mode="Ignore" />
+                    <ui:Label text="Qualità grafica" />
+                    <ui:VisualElement class="choices" picking-mode="Ignore">
+                        <ui:Button name="qualityLow" text="Bassa" class="choice" />
+                        <ui:Button name="qualityMedium" text="Media" class="choice" />
+                        <ui:Button name="qualityHigh" text="Alta" class="choice" />
+                    </ui:VisualElement>
+                </ui:VisualElement>
+            </ui:VisualElement>
+            <ui:VisualElement class="list settle settle--3" picking-mode="Ignore">
+                <ui:Button name="settingsTutorial" class="command command--small"><ui:VisualElement class="mark" picking-mode="Ignore" /><ui:Label text="Rivedi il tutorial" picking-mode="Ignore" /></ui:Button>
+                <ui:Button name="settingsBack" class="command command--small"><ui:VisualElement class="mark" picking-mode="Ignore" /><ui:Label text="Indietro" picking-mode="Ignore" /></ui:Button>
+            </ui:VisualElement>
+        </ui:VisualElement>
+
+        <ui:VisualElement name="overPage" class="page" picking-mode="Ignore">
+            <ui:Label text="La torre è colma" class="title settle" />
+            <ui:VisualElement class="final settle settle--2" picking-mode="Ignore">
+                <ui:Label text="Punteggio finale" />
+                <ui:Label name="overScore" text="0" class="final__number" />
+            </ui:VisualElement>
+            <ui:VisualElement class="record settle settle--3" picking-mode="Ignore">
+                <ui:Label name="overNew" text="Nuovo record" class="record__new is-hidden" />
+                <ui:Label name="overBest" text="Record personale 0" />
+            </ui:VisualElement>
+            <ui:VisualElement class="list settle settle--4" picking-mode="Ignore">
+                <ui:Button name="overRestart" class="command"><ui:VisualElement class="mark" picking-mode="Ignore" /><ui:Label text="Ricomincia" picking-mode="Ignore" /></ui:Button>
+                <ui:Button name="overMenu" class="command"><ui:VisualElement class="mark" picking-mode="Ignore" /><ui:Label text="Torna al menu" picking-mode="Ignore" /></ui:Button>
+            </ui:VisualElement>
+        </ui:VisualElement>
+
+        <ui:VisualElement name="tutorialPage" class="page page--lesson" picking-mode="Ignore">
+            <ui:VisualElement name="lessonSteps" class="steps settle" picking-mode="Ignore" />
+            <ui:VisualElement name="lesson" class="settle settle--2" picking-mode="Ignore">
+                <ui:Label name="lessonTitle" class="lesson__title" />
+                <ui:Label name="lessonText" class="lesson__text" />
+                <ui:VisualElement name="lessonDemo" class="demo" picking-mode="Ignore" />
+            </ui:VisualElement>
+            <ui:VisualElement class="lesson__commands settle settle--3" picking-mode="Ignore">
+                <ui:Button name="lessonNext" text="Avanti" focusable="false" class="link" />
+                <ui:Label name="lessonNextKey" text="Invio" class="key" />
+                <ui:Button name="lessonSkip" text="Salta" focusable="false" class="link link--quiet" />
+                <ui:Label name="lessonSkipKey" text="Esc" class="key" />
+            </ui:VisualElement>
+        </ui:VisualElement>
+
+        <ui:Button name="pauseButton" focusable="false" tooltip="Pausa" class="pause">
+            <ui:VisualElement class="pause__bar" picking-mode="Ignore" />
+            <ui:VisualElement class="pause__bar" picking-mode="Ignore" />
+        </ui:Button>
+
+        <ui:VisualElement name="curtain" class="curtain" picking-mode="Ignore" />
+    </ui:VisualElement>
+</ui:UXML>

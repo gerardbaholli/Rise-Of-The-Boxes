@@ -19,12 +19,12 @@ namespace RiseOfTheBoxes.Monolith
 
         private const float EntranceDelay = 0.5f;
         private const float EntranceDuration = 0.6f;
+        private const float ExitDuration = 0.25f;
         private const float GainDuration = 1.7f;
         private const float GainRise = 8f;
         private const float SwapDuration = 0.35f;
         private const float SwapDistance = 40f;
         private const float HintFade = 0.8f;
-        private const float RestartHintDelay = 1.5f;
 
         private const float FaintOpacity = 0.45f;
         private const float TickOff = 26f;
@@ -124,7 +124,6 @@ namespace RiseOfTheBoxes.Monolith
 
         [Header("Comandi")]
         [SerializeField] private CanvasGroup playHint;
-        [SerializeField] private CanvasGroup restartHint;
 
         [Header("Colori e pesi")]
         [SerializeField] private Color ink = new Color32(34, 48, 47, 255);
@@ -160,8 +159,14 @@ namespace RiseOfTheBoxes.Monolith
         private int writtenSeconds = -1;
         private int writtenDanger = -1;
 
+        public static MonolithHud Active { get; private set; }
+
+        /// <summary>False while a page is open: the HUD leaves, and comes back when the game goes on.</summary>
+        public bool IsShown { get; set; } = true;
+
         private void Awake()
         {
+            Active = this;
             currentBall.RestPosition = currentBall.root.anchoredPosition;
             nextBall.RestPosition = nextBall.root.anchoredPosition;
             gainPosition = gainLabel.rectTransform.anchoredPosition;
@@ -177,7 +182,6 @@ namespace RiseOfTheBoxes.Monolith
 
             whole.alpha = 0f;
             gainLabel.alpha = 0f;
-            restartHint.alpha = 0f;
         }
 
         private void Start()
@@ -205,6 +209,9 @@ namespace RiseOfTheBoxes.Monolith
 
         private void OnDestroy()
         {
+            if (Active == this)
+                Active = null;
+
             if (scoreKeeper is not null)
                 scoreKeeper.Gained -= ScoreKeeper_Gained;
 
@@ -233,8 +240,10 @@ namespace RiseOfTheBoxes.Monolith
                 return;
 
             float deltaTime = MonolithMath.DeltaTime;
-            age += deltaTime;
-            SetOpacity(whole, Mathf.Clamp01((age - EntranceDelay) / EntranceDuration));
+            age = IsShown ? age + deltaTime : 0f;
+            SetOpacity(whole, IsShown
+                ? Mathf.Clamp01((age - EntranceDelay) / EntranceDuration)
+                : Mathf.MoveTowards(whole.alpha, 0f, MonolithMath.UnscaledDeltaTime / ExitDuration));
 
             ShowScore(deltaTime);
             ShowGain(deltaTime);
@@ -337,7 +346,7 @@ namespace RiseOfTheBoxes.Monolith
         }
 
         /// <summary>Light enamels carry a dark engraving, dark enamels a light inlay: the same rule as on the blocks.</summary>
-        private static Color InkFor(Color enamel)
+        internal static Color InkFor(Color enamel)
         {
             Color linear = enamel.linear;
             float luminance = 0.2126f * linear.r + 0.7152f * linear.g + 0.0722f * linear.b;
@@ -419,9 +428,7 @@ namespace RiseOfTheBoxes.Monolith
         private void ShowHints(MonolithDirector director, float deltaTime)
         {
             bool isPlayHintNeeded = launches < LaunchesWithHint && !director.IsOver;
-            bool isRestartHintNeeded = director.OverTime >= RestartHintDelay;
             SetOpacity(playHint, Mathf.MoveTowards(playHint.alpha, isPlayHintNeeded ? 1f : 0f, deltaTime / HintFade));
-            SetOpacity(restartHint, Mathf.MoveTowards(restartHint.alpha, isRestartHintNeeded ? 1f : 0f, deltaTime / HintFade));
         }
 
         private static float Approach(float value, float target, float tau, float precision, float deltaTime)

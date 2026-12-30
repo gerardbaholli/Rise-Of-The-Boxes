@@ -100,6 +100,9 @@ namespace RiseOfTheBoxes.Monolith
         public bool IsPlaying { get; private set; }
         public bool IsOver { get; private set; }
 
+        /// <summary>False behind the menu: no aim and no balls on the crown, only the tower.</summary>
+        public bool ShowsPlay { get; set; } = true;
+
         /// <summary>Seconds since the game over, or -1.</summary>
         public float OverTime => overTime;
         public int OverColumn { get; private set; }
@@ -249,11 +252,12 @@ namespace RiseOfTheBoxes.Monolith
         {
             DangerLevel = Board.Top >= CriticalHeight ? 2 : Board.Top >= AttentionHeight ? 1 : 0;
             Danger = MonolithMath.Damp(Danger, IsOver ? DangerWhenOver : DangerLevel, DangerSmoothing, deltaTime);
-            VisualTime += deltaTime * (1f + Danger * 0.5f);
+            float airTime = MonolithMath.UnscaledDeltaTime;
+            VisualTime += airTime * (1f + Danger * 0.5f);
 
             // The phase is added up. Time multiplied by a speed that is changing would make the ring flicker, more and more as the game goes on.
             float ringSpeed = Mathf.Lerp(RingSpeedAtAttention, RingSpeedAtCritical, MonolithMath.InOut(Danger - 1f));
-            ringPhase = Mathf.Repeat(ringPhase + deltaTime * ringSpeed, 2f * Mathf.PI);
+            ringPhase = Mathf.Repeat(ringPhase + airTime * ringSpeed, 2f * Mathf.PI);
         }
 
         private void AdvanceGameOver(float deltaTime)
@@ -307,7 +311,7 @@ namespace RiseOfTheBoxes.Monolith
             AimColumn = isFlying ? Board.ColumnAt(Ball.transform.position) : ActiveColumn;
             AimColour = isFlying ? Ball.GetColorMaterial() : bulletManager.CurrentBallMaterial;
             AimOutcome = Board.Predict(AimColumn, AimColour);
-            AimStrength = !showAim || IsOver ? 0f : isFlying ? 0.75f : 1f;
+            AimStrength = !showAim || !ShowsPlay || IsOver ? 0f : isFlying ? 0.75f : 1f;
         }
 
         /// <summary>The blocks that would break light their symbol, and so do the ones that are breaking.</summary>

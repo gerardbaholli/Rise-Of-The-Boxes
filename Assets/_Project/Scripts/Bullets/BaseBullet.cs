@@ -36,6 +36,8 @@ public class BaseBullet : MonoBehaviour
         Debug.LogError("StartingEffect not implemented!");
     }
 
+    public bool IsFastFalling => fastFallSpeed > 0f;
+
     /// <summary>Falls at this speed until it lands. With lockColumn it no longer follows the active column.</summary>
     public void StartFastFall(float speed, bool lockColumn)
     {

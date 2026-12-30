@@ -1,0 +1,65 @@
+/* The base of every page: font, ink and the anatomy of the slider. Unity's own theme is left out on purpose: its boxes and
+   greys do not belong here. */
+:root {
+    --ink: #22302F;
+    --ink-faint: rgba(34, 48, 47, 0.3);
+    --mist: #EAF0EC;
+    --light-font: url("project://database/Assets/_Project/Art/Monolith/Fonts/Jost-Light.ttf");
+    --regular-font: url("project://database/Assets/_Project/Art/Monolith/Fonts/Jost-Regular.ttf");
+    --medium-font: url("project://database/Assets/_Project/Art/Monolith/Fonts/Jost-Medium.ttf");
+    --title-font: url("project://database/Assets/_Project/Art/Monolith/Fonts/Marcellus-Regular.ttf");
+
+    -unity-font-definition: var(--regular-font);
+    font-size: 20px;
+    color: var(--ink);
+}
+
+/* The container that UIDocument makes around the pages: as large as the screen. */
+.unity-ui-document__root {
+    position: absolute;
+    left: 0;
+    top: 0;
+    right: 0;
+    bottom: 0;
+}
+
+.unity-base-slider {
+    flex-direction: row;
+}
+
+.unity-base-slider__input,
+.unity-base-slider__drag-container {
+    flex-grow: 1;
+}
+
+.unity-base-slider__drag-container {
+    justify-content: center;
+}
+
+.unity-base-slider__tracker {
+    height: 2px;
+    background-color: var(--ink-faint);
+}
+
+.unity-base-slider__fill {
+    position: absolute;
+    left: 0;
+    top: 0;
+    bottom: 0;
+    background-color: var(--ink);
+}
+
+.unity-base-slider__dragger {
+    position: absolute;
+    width: 22px;
+    height: 22px;
+    border-radius: 2px;
+    background-color: var(--ink);
+    transition-property: scale;
+    transition-duration: 0.2s;
+    transition-timing-function: ease-out;
+}
+
+.unity-base-slider__dragger-border {
+    display: none;
+}

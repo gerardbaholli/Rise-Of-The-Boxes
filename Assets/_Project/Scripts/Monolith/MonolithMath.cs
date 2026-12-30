@@ -19,6 +19,9 @@ namespace RiseOfTheBoxes.Monolith
 
         public static float DeltaTime => Mathf.Min(LongestStep, Time.deltaTime);
 
+        /// <summary>The same, also while the game is paused: for wind, water and pages.</summary>
+        public static float UnscaledDeltaTime => Mathf.Min(LongestStep, Time.unscaledDeltaTime);
+
         /// <summary>Exponential approach, independent of the frame rate. tau = seconds to cover about two thirds of the way.</summary>
         public static float Damp(float value, float target, float tau, float deltaTime)
         {

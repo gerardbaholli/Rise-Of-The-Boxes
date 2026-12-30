@@ -34,12 +34,15 @@ namespace RiseOfTheBoxes.Monolith
         /// <summary>The best score ever, this game included.</summary>
         public int Best { get; private set; }
 
+        /// <summary>The best score before this game.</summary>
+        public int PreviousBest { get; private set; }
+
         /// <summary>Raised when a group breaks: points gained, blocks broken.</summary>
         public event Action<int, int> Gained;
 
         public static int PointsOf(int brokenBlocks, int pointsPerGroup) => pointsPerGroup * brokenBlocks * brokenBlocks;
 
-        private void Awake() => Best = savedBest = PlayerPrefs.GetInt(BestKey, 0);
+        private void Awake() => Best = PreviousBest = savedBest = PlayerPrefs.GetInt(BestKey, 0);
 
         private void OnEnable() => Active = this;
 

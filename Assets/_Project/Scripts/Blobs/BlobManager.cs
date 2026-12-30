@@ -69,6 +69,37 @@ public class BlobManager : MonoRegistrable
         SpawnBlobs();
     }
 
+    /// <summary>
+    /// Replaces the whole board: one number of blocks for each column. A block takes the colour of its neighbour with this probability,
+    /// so there are groups to break. To be called between two balls, while no block is moving.
+    /// </summary>
+    public void FillColumns(IReadOnlyList<int> heights, float likeNeighbour)
+    {
+        GridCell[,] gridCellArray = gridSystem.GetCellArray();
+
+        foreach (GridCell gridCell in gridCellArray)
+        {
+            if (gridCell.IsFree())
+                continue;
+
+            BaseBlob oldBlob = gridCell.gridObject as BaseBlob;
+            gridCell.gridObject = null;
+            oldBlob.SetGridCell(null);
+            Destroy(oldBlob.gameObject);
+        }
+
+        for (int x = 0; x < gridSystem.Width; x++)
+        {
+            for (int y = 0; y < Mathf.Min(heights[x], gridSystem.Height); y++)
+            {
+                BaseBlob blob = SpawnBlob(gridCellArray[x, y]);
+
+                if (x > 0 && blob is ColoredBlob coloredBlob && gridCellArray[x - 1, y].gridObject is ColoredBlob neighbour && UnityEngine.Random.value < likeNeighbour)
+                    coloredBlob.SetColorMaterial(neighbour.GetColorMaterial());
+            }
+        }
+    }
+
     private bool IsTopRowOccupied()
     {
         GridCell[,] gridCellArray = gridSystem.GetCellArray();
@@ -87,13 +118,18 @@ public class BlobManager : MonoRegistrable
         GridCell[,] gridCellArray = gridSystem.GetCellArray();
         for (int x = 0; x < gridSystem.Width; x++)
         {
-            Transform gridCellParent = gridCellArray[x, 0].GetTransform();
-            BaseBlob blob = Instantiate(GenerateRandomBlob(blobListSO.blobList), gridCellParent);
-            blob.StartingEffect();
-
-            gridCellArray[x, 0].gridObject = blob;
-            blob.SetCurrentGridCell(gridCellArray[x, 0]);
+            SpawnBlob(gridCellArray[x, 0]);
         }
+    }
+
+    private BaseBlob SpawnBlob(GridCell gridCell)
+    {
+        BaseBlob blob = Instantiate(GenerateRandomBlob(blobListSO.blobList), gridCell.GetTransform());
+        blob.StartingEffect();
+
+        gridCell.gridObject = blob;
+        blob.SetCurrentGridCell(gridCell);
+        return blob;
     }
 
     private BaseBlob GenerateRandomBlob(List<BaseBlob> blobList)

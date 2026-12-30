@@ -1,0 +1,424 @@
+/* Pages of The Forgotten Monolith. The text lies on the mist of the scene, never in a box. Sizes are pixels at 1920x1080. */
+.screens {
+    flex-grow: 1;
+}
+
+/* Mist on the left, under the text. */
+.veil {
+    position: absolute;
+    left: 0;
+    top: 0;
+    bottom: 0;
+    width: 60%;
+    background-image: url("project://database/Assets/_Project/Art/Monolith/Textures/Schermate_Foschia.png");
+    background-size: 100% 100%;
+    -unity-background-image-tint-color: var(--mist);
+    opacity: 0;
+    transition-property: opacity;
+    transition-duration: 0.7s;
+    transition-timing-function: ease-out;
+}
+
+.veil--half {
+    opacity: 0.5;
+}
+
+.veil--lesson {
+    opacity: 0.72;
+}
+
+.veil--full {
+    opacity: 1;
+}
+
+/* The whole picture closes in the mist while the scene is loaded again. */
+.curtain {
+    position: absolute;
+    left: 0;
+    top: 0;
+    right: 0;
+    bottom: 0;
+    background-color: var(--mist);
+    transition-property: opacity;
+    transition-duration: 0.35s;
+    transition-timing-function: ease-in-out;
+}
+
+.curtain--open {
+    opacity: 0;
+    transition-duration: 0.7s;
+}
+
+/* A page. When it leaves, it fades first and stops answering right away: the script disables it. */
+.page {
+    position: absolute;
+    left: 132px;
+    top: 0;
+    bottom: 0;
+    width: 620px;
+    justify-content: center;
+    opacity: 0;
+    visibility: hidden;
+    transition-property: opacity, visibility;
+    transition-duration: 0.28s, 0s;
+    transition-delay: 0s, 0.28s;
+}
+
+.page--shown {
+    opacity: 1;
+    visibility: visible;
+    transition-duration: 0.5s, 0s;
+    transition-delay: 0.12s, 0s;
+}
+
+/* The parts of a page settle one after the other. */
+.settle {
+    opacity: 0;
+    translate: 0 14px;
+    transition-property: opacity, translate;
+    transition-duration: 0s;
+    transition-delay: 0.3s;
+}
+
+.page--shown > .settle {
+    opacity: 1;
+    translate: 0 0;
+    transition-duration: 0.7s;
+    transition-delay: 0s;
+    transition-timing-function: ease-out-cubic;
+}
+
+.page--shown > .settle--2 {
+    transition-delay: 0.07s;
+}
+
+.page--shown > .settle--3 {
+    transition-delay: 0.14s;
+}
+
+.page--shown > .settle--4 {
+    transition-delay: 0.2s;
+}
+
+.title {
+    -unity-font-definition: var(--title-font);
+    font-size: 60px;
+    white-space: normal;
+}
+
+.logo {
+    width: 470px;
+    height: 290px;
+    margin-bottom: 64px;
+    background-image: url("project://database/Assets/_Project/UI/Logo.png");
+    background-size: contain;
+    -unity-background-image-tint-color: var(--ink);
+}
+
+/* Commands. A small square marks the one that will answer: it fills and turns, the text moves aside. */
+.list {
+    align-items: flex-start;
+    margin-top: 44px;
+}
+
+.list--first {
+    margin-top: 0;
+}
+
+.command {
+    justify-content: center;
+    min-height: 66px;
+    padding: 0 18px 0 36px;
+    font-size: 36px;
+    transition-property: translate;
+    transition-duration: 0.25s;
+    transition-timing-function: ease-out-cubic;
+}
+
+.command--small {
+    min-height: 54px;
+    font-size: 26px;
+}
+
+.command:focus {
+    translate: 8px 0;
+}
+
+.command:active {
+    translate: 3px 0;
+}
+
+.mark {
+    position: absolute;
+    left: 0;
+    top: 50%;
+    width: 13px;
+    height: 13px;
+    margin-top: -6px;
+    border-width: 2px;
+    border-color: var(--ink);
+    opacity: 0.45;
+    transition-property: rotate, opacity, background-color, scale;
+    transition-duration: 0.25s;
+    transition-timing-function: ease-out-cubic;
+}
+
+.command:focus > .mark,
+.setting--focused > .mark {
+    background-color: var(--ink);
+    opacity: 1;
+    rotate: 90deg;
+}
+
+.command:active > .mark {
+    scale: 0.7;
+}
+
+.foot {
+    position: absolute;
+    left: 0;
+    bottom: 56px;
+    flex-direction: row;
+    align-items: flex-end;
+}
+
+.foot__number {
+    margin-left: 14px;
+    margin-bottom: -5px;
+    font-size: 32px;
+}
+
+/* Settings */
+.settings {
+    margin-top: 44px;
+}
+
+.setting {
+    margin-bottom: 26px;
+    font-size: 24px;
+}
+
+.setting > .mark {
+    left: -36px;
+    top: 17px;
+    margin-top: 0;
+    opacity: 0;
+}
+
+.setting--focused > .mark {
+    opacity: 1;
+}
+
+.setting__head {
+    flex-direction: row;
+    justify-content: space-between;
+}
+
+.volume {
+    height: 40px;
+}
+
+.volume:hover .unity-base-slider__dragger,
+.setting--focused .unity-base-slider__dragger {
+    scale: 1.18;
+}
+
+.choices {
+    flex-direction: row;
+}
+
+.choice {
+    min-height: 46px;
+    margin-right: 34px;
+    font-size: 24px;
+    -unity-text-align: middle-left;
+    border-bottom-width: 2px;
+    border-bottom-color: rgba(34, 48, 47, 0);
+    opacity: 0.72;
+    transition-property: opacity, border-bottom-color, translate;
+    transition-duration: 0.2s;
+}
+
+.choice:focus {
+    opacity: 1;
+    translate: 0 -3px;
+}
+
+.choice--on {
+    opacity: 1;
+    border-bottom-color: var(--ink);
+}
+
+/* End of the game */
+.final {
+    margin-top: 34px;
+    font-size: 22px;
+}
+
+.final__number {
+    margin-left: -6px;
+    -unity-font-definition: var(--light-font);
+    font-size: 128px;
+    letter-spacing: -2.5px;
+}
+
+.record {
+    flex-direction: row;
+    align-items: center;
+    min-height: 40px;
+    font-size: 24px;
+}
+
+.record__new {
+    margin-right: 16px;
+    padding: 3px 13px;
+    border-radius: 2px;
+    background-color: var(--ink);
+    color: var(--mist);
+    -unity-font-definition: var(--medium-font);
+}
+
+.is-hidden {
+    display: none;
+}
+
+/* Tutorial */
+.page--lesson {
+    left: 100px;
+    width: 430px;
+}
+
+.steps {
+    flex-direction: row;
+    align-items: flex-end;
+    height: 32px;
+    margin-bottom: 26px;
+}
+
+.step {
+    width: 26px;
+    margin-right: 6px;
+    border-top-width: 2px;
+    border-top-color: var(--ink);
+    opacity: 0.35;
+}
+
+.step--done {
+    border-top-width: 5px;
+    opacity: 1;
+}
+
+.lesson__title {
+    -unity-font-definition: var(--title-font);
+    font-size: 46px;
+    white-space: normal;
+}
+
+.lesson__text {
+    margin-top: 16px;
+    font-size: 24px;
+    white-space: normal;
+}
+
+.demo {
+    flex-direction: row;
+    align-items: center;
+    height: 56px;
+    margin-top: 24px;
+    margin-bottom: 8px;
+}
+
+.key {
+    min-width: 34px;
+    height: 34px;
+    padding: 0 8px;
+    border-width: 1.5px;
+    border-color: var(--ink);
+    border-radius: 3px;
+    -unity-font-definition: var(--medium-font);
+    font-size: 17px;
+    -unity-text-align: middle-center;
+}
+
+.demo > .key {
+    min-width: 50px;
+    height: 50px;
+    margin-right: 12px;
+    padding: 0 14px;
+    font-size: 23px;
+}
+
+.ball {
+    width: 56px;
+    height: 56px;
+    margin-right: 12px;
+    background-image: url("project://database/Assets/_Project/Art/Monolith/Textures/Hud_Disco.png");
+    background-size: contain;
+}
+
+.ball__symbol {
+    flex-grow: 1;
+    background-size: contain;
+}
+
+.lesson__commands {
+    flex-direction: row;
+    align-items: center;
+    margin-top: 20px;
+}
+
+.link {
+    min-height: 44px;
+    margin-right: 10px;
+    font-size: 24px;
+    -unity-text-align: middle-left;
+    border-bottom-width: 2px;
+    border-bottom-color: var(--ink);
+}
+
+.link--quiet {
+    margin-left: 34px;
+    border-bottom-color: rgba(34, 48, 47, 0);
+    opacity: 0.8;
+}
+
+.link:hover {
+    border-bottom-color: var(--ink);
+    opacity: 1;
+}
+
+/* Pause, in the corner of the game */
+.pause {
+    position: absolute;
+    right: 48px;
+    top: 44px;
+    width: 56px;
+    height: 56px;
+    flex-direction: row;
+    align-items: center;
+    justify-content: center;
+    opacity: 0;
+    visibility: hidden;
+    transition-property: opacity, scale;
+    transition-duration: 0.3s;
+}
+
+.pause--shown {
+    opacity: 1;
+    visibility: visible;
+}
+
+.pause:hover {
+    scale: 1.14;
+}
+
+.pause:active {
+    scale: 0.9;
+}
+
+.pause__bar {
+    width: 3px;
+    height: 23px;
+    margin: 0 4px;
+    background-color: var(--ink);
+}

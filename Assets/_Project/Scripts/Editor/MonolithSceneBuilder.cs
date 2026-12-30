@@ -25,7 +25,8 @@ namespace RiseOfTheBoxes.Monolith.EditorTools
     /// It can run again at any time and gives the same result: assets are updated in place, so their GUIDs stay, and the scene is made again
     /// from a fresh copy of SampleScene. Changes made by hand to the generated assets are lost: the numbers are in MonolithLook.
     /// SampleScene, the existing prefabs, lists and profiles, the project settings and the build list are only read.
-    /// This file: entry points and assets. The scene is in MonolithSceneBuilder.Scene.cs, the HUD in MonolithSceneBuilder.Hud.cs.
+    /// This file: entry points and assets. The scene is in MonolithSceneBuilder.Scene.cs, the HUD in MonolithSceneBuilder.Hud.cs,
+    /// the pages and the sounds in MonolithSceneBuilder.Screens.cs.
     /// </summary>
     public static partial class MonolithSceneBuilder
     {
@@ -56,7 +57,6 @@ namespace RiseOfTheBoxes.Monolith.EditorTools
         internal const string LightFont = "Jost-Light";
         internal const string RegularFont = "Jost-Regular";
         internal const string MediumFont = "Jost-Medium";
-        internal const string TitleFont = "Marcellus-Regular";
 
         // Signed distance fields of 90 pixels with a margin of 9: the characters below fill a bit more than half of this atlas.
         private const int FontSize = 90;
@@ -165,14 +165,14 @@ namespace RiseOfTheBoxes.Monolith.EditorTools
                 // An empty scene to work in: prefabs are prepared here, and no open scene holds the files that are about to change.
                 EditorSceneManager.NewScene(NewSceneSetup.EmptyScene, NewSceneMode.Single);
 
-                Step("1/8 cartelle", CreateFolders);
-                Step("2/8 font", BuildFonts);
-                Step("3/8 palette", BuildPalette);
-                Step("4/8 materiali", BuildMaterials);
-                Step("5/8 prefab e liste", BuildPrefabs);
+                Step("1/9 cartelle", CreateFolders);
+                Step("2/9 font", BuildFonts);
+                Step("3/9 palette", BuildPalette);
+                Step("4/9 materiali", BuildMaterials);
+                Step("5/9 prefab e liste", BuildPrefabs);
                 BuildSceneOrPutBack();
 
-                Debug.Log(LogPrefix + "8/8 controllo");
+                Debug.Log(LogPrefix + "9/9 controllo");
                 problems = MonolithSceneCheck.Run(true);
             }
             catch (Exception exception)
@@ -195,8 +195,9 @@ namespace RiseOfTheBoxes.Monolith.EditorTools
 
             try
             {
-                Step("6/8 scena", BuildScene);
-                Step("7/8 HUD", BuildHud);
+                Step("6/9 scena", BuildScene);
+                Step("7/9 HUD", BuildHud);
+                Step("8/9 schermate", BuildScreens);
             }
             catch
             {
@@ -259,7 +260,6 @@ namespace RiseOfTheBoxes.Monolith.EditorTools
             BuildFont(LightFont, 0.025f);
             BuildFont(RegularFont, 0.11f);
             BuildFont(MediumFont, 0.15f);
-            BuildFont(TitleFont, 0.03f);
         }
 
         internal static string FontPath(string name) => FontsFolder + name + " SDF.asset";

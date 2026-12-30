@@ -94,6 +94,23 @@ namespace RiseOfTheBoxes.Monolith.EditorTools
             return pixels;
         }
 
+        /// <summary>Mist under the pages: thick on the left for a fifth of the width, then it goes away softly up to the right edge.</summary>
+        public static Color32[] Veil(int size)
+        {
+            const float Thick = 0.96f;
+            const float ThickUntil = 0.2f;
+            var pixels = new Color32[size * size];
+
+            for (int i = 0; i < pixels.Length; i++)
+            {
+                float across = (i % size + 0.5f) / size;
+                float leaving = Mathf.SmoothStep(0f, 1f, (across - ThickUntil) / (1f - ThickUntil));
+                pixels[i] = White(ForLinearBlending(Thick * (1f - leaving)));
+            }
+
+            return pixels;
+        }
+
         /// <summary>
         /// The opacities of the mist were chosen in a browser, which blends the encoded (sRGB) values. This project blends in linear space:
         /// the same number would give a slightly thicker mist. This is the opacity that gives the same picture on the green of the hills.

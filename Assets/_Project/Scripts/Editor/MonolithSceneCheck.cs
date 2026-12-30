@@ -9,6 +9,7 @@ using UnityEngine;
 using UnityEngine.Rendering;
 using UnityEngine.Rendering.Universal;
 using UnityEngine.SceneManagement;
+using UnityEngine.UIElements;
 using Object = UnityEngine.Object;
 
 namespace RiseOfTheBoxes.Monolith.EditorTools
@@ -34,7 +35,8 @@ namespace RiseOfTheBoxes.Monolith.EditorTools
         /// <summary>One of each, and exactly one, has to be in the scene.</summary>
         private static readonly Type[] PresentationScripts =
         {
-            typeof(MonolithDirector), typeof(ImpactDirector), typeof(CrownSpheres), typeof(AimGuide), typeof(MarkBatch), typeof(ScoreKeeper), typeof(MonolithHud)
+            typeof(MonolithDirector), typeof(ImpactDirector), typeof(CrownSpheres), typeof(AimGuide), typeof(MarkBatch), typeof(ScoreKeeper), typeof(MonolithHud),
+            typeof(MonolithScreens), typeof(MonolithSounds)
         };
 
         [MenuItem(CheckMenu, false, 11)]
@@ -95,6 +97,7 @@ namespace RiseOfTheBoxes.Monolith.EditorTools
             CheckLight(scene);
             CheckManagers(scene, colours);
             int texts = CheckInterface(scene);
+            CheckPages(scene);
 
             return Finish("riferimenti controllati: " + references + "\ntriangoli della scena: " + triangles + ", testi: " + texts);
         }
@@ -526,7 +529,7 @@ namespace RiseOfTheBoxes.Monolith.EditorTools
                 Need(size.x > 0f && size.y > 0f, PathOf(graphic.transform) + " non ha dimensioni");
             }
 
-            foreach (string font in new[] { MonolithSceneBuilder.LightFont, MonolithSceneBuilder.RegularFont, MonolithSceneBuilder.MediumFont, MonolithSceneBuilder.TitleFont })
+            foreach (string font in new[] { MonolithSceneBuilder.LightFont, MonolithSceneBuilder.RegularFont, MonolithSceneBuilder.MediumFont })
                 CheckText(Read<TMP_FontAsset>(MonolithSceneBuilder.FontPath(font)), MonolithSceneBuilder.Characters, font);
 
             TMP_Text[] labels = All<TMP_Text>(scene).ToArray();
@@ -538,6 +541,26 @@ namespace RiseOfTheBoxes.Monolith.EditorTools
             }
 
             return labels.Length;
+        }
+
+        /// <summary>The names that the code looks for in the pages, and what a page needs to be drawn at all.</summary>
+        private static void CheckPages(Scene scene)
+        {
+            UIDocument document = All<UIDocument>(scene).FirstOrDefault();
+
+            if (!Need(document != null, "mancano le schermate"))
+                return;
+
+            Need(document.panelSettings != null && document.panelSettings.themeStyleSheet != null, "le schermate non hanno il loro pannello con il tema");
+            Need(document.visualTreeAsset != null, "le schermate non hanno le loro pagine");
+
+            if (document.visualTreeAsset == null)
+                return;
+
+            VisualElement pages = document.visualTreeAsset.CloneTree();
+
+            foreach (string name in MonolithSceneBuilder.PageElements)
+                Need(pages.Q(name) != null, "nelle schermate manca l'elemento \"" + name + "\"");
         }
 
         private static void CheckText(TMP_FontAsset font, string text, string name)

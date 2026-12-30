@@ -14,7 +14,7 @@ namespace RiseOfTheBoxes.Monolith.EditorTools
     /// The interface that MonolithHud drives. All the numbers below are pixels of the 1920x1080 picture of the approved prototype, measured
     /// from its top left corner; texts are placed by their baseline. The canvas follows the height of the screen, as the orthographic
     /// camera does, and every group hangs from its own corner: on wider or narrower screens the groups keep their size and their margins.
-    /// Nothing here can be clicked, so there is no GraphicRaycaster and no EventSystem.
+    /// Nothing here can be clicked, so there is no GraphicRaycaster and no EventSystem. What can be clicked is in the pages, made with UI Toolkit.
     /// </summary>
     public static partial class MonolithSceneBuilder
     {
@@ -213,7 +213,7 @@ namespace RiseOfTheBoxes.Monolith.EditorTools
             Assign(hud, "rowGroup", NeedComponent<CanvasGroup>(row.Rect.gameObject));
         }
 
-        /// <summary>The keys of the first launches, and what to press when the game is over: the two take turns in the same place.</summary>
+        /// <summary>The keys of the first launches.</summary>
         private static void BuildHints(MonolithHud hud, Panel screen)
         {
             const float top = 850f;
@@ -226,13 +226,6 @@ namespace RiseOfTheBoxes.Monolith.EditorTools
             NewKey("KeySpace", play, new Area(200.09f, top, 80.8f, 34f), "Spazio");
             NewLabel("LaunchLabel", play, HorizontalAlignmentOptions.Left, 289.89f, baseline, 80f, 20f, RegularFont, "accelera");
             Assign(hud, "playHint", NeedComponent<CanvasGroup>(play.Rect.gameObject));
-
-            // The prototype has a whole page here, with the final score and two buttons. This is its title and the key that works today.
-            Panel restart = NewGroup("RestartHint", screen, new Area(60f, 784f, 420f, 100f), BottomLeft, 0f);
-            NewLabel("OverTitle", restart, HorizontalAlignmentOptions.Left, 60f, 824f, 420f, 46f, TitleFont, "La torre è colma");
-            NewKey("KeyR", restart, new Area(60f, top, 34f, 34f), "R");
-            NewLabel("RestartLabel", restart, HorizontalAlignmentOptions.Left, 103f, baseline, 110f, 20f, RegularFont, "ricomincia");
-            Assign(hud, "restartHint", NeedComponent<CanvasGroup>(restart.Rect.gameObject));
         }
 
         private static void NewKey(string name, Panel parent, Area area, string letter)
@@ -365,6 +358,7 @@ namespace RiseOfTheBoxes.Monolith.EditorTools
 
             SavePicture("Hud_Tasto", MonolithDrawing.KeyFrame(), true, PixelsPerUnit * MonolithDrawing.KeyTexelsPerPixel, MonolithDrawing.KeyBorder);
             SavePicture("Hud_FoschiaSinistra", MonolithDrawing.Mist(MistSize, 0.46f, 0.76f, 0.88f, false), false, PixelsPerUnit, 0f);
+            SavePicture("Schermate_Foschia", MonolithDrawing.Veil(MistSize), false, PixelsPerUnit, 0f);
             SavePicture("Hud_FoschiaDestra", MonolithDrawing.Mist(MistSize, 0.38f, 0.74f, 0.82f, true), false, PixelsPerUnit, 0f);
         }
 

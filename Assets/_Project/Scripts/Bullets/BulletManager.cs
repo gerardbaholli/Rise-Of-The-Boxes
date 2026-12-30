@@ -34,8 +34,14 @@ public class BulletManager : MonoRegistrable
     /// <summary>Colour of the ball after the current one. Null when no preview list is assigned.</summary>
     public Material NextBallMaterial { get; private set; }
 
+    /// <summary>While true no new ball is launched. The one in flight goes on.</summary>
+    public bool IsLaunchHeld { get; set; }
+
+    /// <summary>The ball in flight, or null.</summary>
+    public BaseBullet CurrentBullet => isBulletRunning ? currentBullet : null;
+
     /// <summary>True when nothing prevents the next launch.</summary>
-    public bool CanShoot => !isBulletRunning && gameManager != null && !gameManager.IsProgressHeld && gameManager.GetGameState() == GameManager.GameState.Running;
+    public bool CanShoot => !IsLaunchHeld && !isBulletRunning && gameManager != null && !gameManager.IsProgressHeld && gameManager.GetGameState() == GameManager.GameState.Running;
 
     private bool isBulletRunning = false;
     private float launchTimer;

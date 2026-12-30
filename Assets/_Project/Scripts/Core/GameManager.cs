@@ -66,7 +66,7 @@ public class GameManager : MonoRegistrable
                 UpdateActiveColumn();
                 break;
             case GameState.GameOver:
-                if (GameInput.RestartPressed)
+                if (GameInput.RestartPressed && !IsRestartHandled)
                     RestartGame();
                 break;
         }
@@ -85,6 +85,12 @@ public class GameManager : MonoRegistrable
 
     /// <summary>Stops balls and new rows for this many seconds. With more than one request, the longest counts.</summary>
     public void HoldProgress(float seconds) => holdTimeLeft = Mathf.Max(holdTimeLeft, seconds);
+
+    /// <summary>While true no step passes, so no new row rises. Balls are not affected.</summary>
+    public bool AreStepsHeld { get; set; }
+
+    /// <summary>True when something else decides what happens after the game over: R alone does not reload the scene.</summary>
+    public bool IsRestartHandled { get; set; }
 
     public void TriggerGameOver()
     {
@@ -112,7 +118,7 @@ public class GameManager : MonoRegistrable
 
     private void UpdateStep()
     {
-        if (gameState == GameState.Running && !IsProgressHeld)
+        if (gameState == GameState.Running && !IsProgressHeld && !AreStepsHeld)
             stepTimer += Time.deltaTime;
 
         if (stepTimer > stepTimerMax)

@@ -73,7 +73,7 @@ namespace RiseOfTheBoxes.Monolith
             }
 
             // Without a preview list nobody knows the colour in advance: the crown stays empty.
-            bool isKnown = bulletManager.CurrentBallMaterial != null && !director.IsOver;
+            bool isKnown = bulletManager.CurrentBallMaterial != null && director.ShowsPlay && !director.IsOver;
             Show(isKnown, isKnown);
 
             if (!isKnown)
