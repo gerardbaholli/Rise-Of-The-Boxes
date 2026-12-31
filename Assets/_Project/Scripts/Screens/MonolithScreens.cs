@@ -32,7 +32,7 @@ namespace RiseOfTheBoxes.Monolith
         private const float StagedHeight = 5f;
         private const float StagedLikeNeighbour = 0.4f;
 
-        [Tooltip("La camera virtuale che gira intorno alla torre: le pagine la spostano di lato.")]
+        [Tooltip("La camera virtuale che gira intorno alla torre: dietro al menu gira piano da sola.")]
         [SerializeField] private Transform view;
 
         [Tooltip("I colori in gioco: il tutorial li mostra con il loro simbolo.")]
@@ -93,9 +93,9 @@ namespace RiseOfTheBoxes.Monolith
         private void Start()
         {
             if (!ServiceLocator.IsRegistered<GameManager>() || !ServiceLocator.IsRegistered<BulletManager>() ||
-                !ServiceLocator.IsRegistered<BlobManager>() || !ServiceLocator.IsRegistered<GridSystem>())
+                !ServiceLocator.IsRegistered<BlobManager>() || !ServiceLocator.IsRegistered<GridSystem>() || ScreenLayout.Active == null)
             {
-                Debug.LogWarning("MonolithScreens: the managers of the game are missing, there are no pages.", this);
+                Debug.LogWarning("MonolithScreens: the managers of the game or ScreenLayout are missing, there are no pages.", this);
                 enabled = false;
                 return;
             }
@@ -107,7 +107,7 @@ namespace RiseOfTheBoxes.Monolith
             scoreKeeper = ScoreKeeper.Active;
             gameManager.IsRestartHandled = true;
 
-            framing = new ScreenFraming(view, Camera.main);
+            framing = ScreenLayout.Active.Framing;
             ApplyQuality(GamePreferences.Quality);
             BindPages();
             Open(ScreenSession.Opening);
@@ -161,12 +161,16 @@ namespace RiseOfTheBoxes.Monolith
             BindVolume("effectsVolume", "effectsValue", true, GamePreferences.EffectsVolume);
             BindQuality();
 
+            // A phone and a console close the game by themselves.
+            root.Q("menuQuit").EnableInClassList("is-hidden", ScreenLayout.Active.Kind != DeviceKind.Desktop);
+
             foreach (string setting in new[] { "musicSetting", "effectsSetting", "qualitySetting" })
                 MarkWhenFocused(root.Q(setting));
 
             root.RegisterCallback<FocusInEvent>(focus => lastFocus = focus.target as Focusable);
 
-            tutorial = new TutorialGuide(pages[ScreenId.Tutorial], gameManager, bulletManager, blobManager, colours, glyphs, StageBoard);
+            tutorial = new TutorialGuide(pages[ScreenId.Tutorial], gameManager, bulletManager, blobManager, colours, glyphs,
+                root.Q<GesturePicture>("lessonGesture"), StageBoard);
             tutorial.Finished += EndTutorial;
         }
 
@@ -345,6 +349,7 @@ namespace RiseOfTheBoxes.Monolith
 
             veil.EnableInClassList("veil--half", screen == ScreenId.Menu);
             veil.EnableInClassList("veil--lesson", screen == ScreenId.Tutorial);
+            veil.EnableInClassList("veil--settings", screen == ScreenId.Settings);
             veil.EnableInClassList("veil--full", screen == ScreenId.Pause || screen == ScreenId.Settings || screen == ScreenId.Over);
             pauseButton.EnableInClassList("pause--shown", screen == ScreenId.Play);
             pauseButton.SetEnabled(screen == ScreenId.Play);
@@ -391,12 +396,14 @@ namespace RiseOfTheBoxes.Monolith
             // From the pause it would throw the game away without a word.
             root.Q("settingsTutorial").EnableInClassList("is-hidden", behindSettings == ScreenId.Pause);
             Show(ScreenId.Settings);
+            framing.MoveTo(ScreenId.Settings, AsideDuration);
         }
 
         private void CloseSettings()
         {
             GamePreferences.Save();
             Show(behindSettings);
+            framing.MoveTo(behindSettings, AsideDuration);
             lastFocus = root.Q<Button>(behindSettings == ScreenId.Pause ? "pauseSettings" : "menuSettings");
         }
 
@@ -467,8 +474,6 @@ namespace RiseOfTheBoxes.Monolith
             // The page is drawn closed for a few frames: the scene that has just been loaded is not seen while it settles.
             if (++frames == FramesBeforeCurtain && !isLeaving)
                 curtain.AddToClassList("curtain--open");
-
-            framing.Advance(deltaTime);
 
             if (isLeaving)
             {

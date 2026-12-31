@@ -23,7 +23,6 @@ namespace RiseOfTheBoxes.Monolith
         private const int TurnsToLearn = 4;
         private const int HighestColumn = 10;
         private const float PauseAfterGoal = 0.9f;
-        private const int StepRise = 5;
 
         private static readonly Goal[] Goals = { Goal.Turn, Goal.Land, Goal.Match, Goal.Shift, Goal.FastFall, Goal.None };
         private static readonly int BaseColourId = Shader.PropertyToID("_BaseColor");
@@ -39,6 +38,7 @@ namespace RiseOfTheBoxes.Monolith
         private readonly VisualElement steps;
         private readonly VisualElement lesson;
         private readonly VisualElement demo;
+        private readonly GesturePicture gesture;
         private readonly Label title;
         private readonly Label text;
         private readonly Button next;
@@ -48,16 +48,17 @@ namespace RiseOfTheBoxes.Monolith
         private int index = -1;
         private int progress;
         private float timeAfterGoal = -1f;
-        private bool isGamepad;
+        private InputScheme scheme;
 
         public TutorialGuide(VisualElement page, GameManager gameManager, BulletManager bulletManager, BlobManager blobManager,
-            ColoredMaterialListSO colours, Sprite[] glyphs, Action stageBoard)
+            ColoredMaterialListSO colours, Sprite[] glyphs, GesturePicture gesture, Action stageBoard)
         {
             this.gameManager = gameManager;
             this.bulletManager = bulletManager;
             this.blobManager = blobManager;
             this.colours = colours;
             this.glyphs = glyphs;
+            this.gesture = gesture;
             this.stageBoard = stageBoard;
 
             steps = page.Q("lessonSteps");
@@ -69,12 +70,11 @@ namespace RiseOfTheBoxes.Monolith
             nextKey = page.Q<Label>("lessonNextKey");
             skipKey = page.Q<Label>("lessonSkipKey");
 
-            // The marks go up like a small staircase: the tower that grows.
             for (int i = 0; i < Goals.Length; i++)
             {
                 var step = new VisualElement { pickingMode = PickingMode.Ignore };
                 step.AddToClassList("step");
-                step.style.marginBottom = i * StepRise;
+                step.AddToClassList("step--" + (i + 1));
                 steps.Add(step);
             }
         }
@@ -101,6 +101,7 @@ namespace RiseOfTheBoxes.Monolith
                 return;
 
             index = -1;
+            gesture.Show(GesturePicture.Gesture.None);
             gameManager.OnActiveColumnChanged -= GameManager_OnActiveColumnChanged;
             bulletManager.OnBulletSpawned -= BulletManager_OnBulletSpawned;
 
@@ -121,7 +122,7 @@ namespace RiseOfTheBoxes.Monolith
             if (index < 0)
                 return;
 
-            if (isGamepad != GameInput.IsGamepadInUse)
+            if (scheme != GameInput.Scheme)
                 Write();
 
             if (Goals[index] == Goal.FastFall && bulletManager.CurrentBullet != null && bulletManager.CurrentBullet.IsFastFalling)
@@ -173,22 +174,30 @@ namespace RiseOfTheBoxes.Monolith
 
         private void Write()
         {
-            isGamepad = GameInput.IsGamepadInUse;
-            title.text = ScreenTexts.Lessons[index].Title;
-            text.text = ScreenTexts.Lesson(index, isGamepad, blobManager.RowInterval);
+            scheme = GameInput.Scheme;
+            bool isGamepad = scheme == InputScheme.Gamepad;
+            title.text = ScreenTexts.LessonTitle(index);
+            text.text = ScreenTexts.Lesson(index, scheme, blobManager.RowInterval);
             next.text = index == Goals.Length - 1 ? ScreenTexts.StartPlaying : ScreenTexts.Next;
             nextKey.text = isGamepad ? "Start" : "Invio";
             skipKey.text = isGamepad ? "B" : "Esc";
 
             demo.Clear();
+            Goal goal = Goals[index];
+            bool isTouch = scheme == InputScheme.Touch;
 
-            switch (Goals[index])
+            // A finger has no keys to show: its gestures are drawn over the tower.
+            gesture.Show(!isTouch ? GesturePicture.Gesture.None
+                : goal is Goal.Turn or Goal.Shift ? GesturePicture.Gesture.Sideways
+                : goal == Goal.FastFall ? GesturePicture.Gesture.Down : GesturePicture.Gesture.None);
+
+            switch (goal)
             {
-                case Goal.Turn:
-                case Goal.Shift:
+                case Goal.Turn when !isTouch:
+                case Goal.Shift when !isTouch:
                     AddKeys(isGamepad ? new[] { "Levetta sinistra" } : new[] { "A", "D" });
                     break;
-                case Goal.FastFall:
+                case Goal.FastFall when !isTouch:
                     AddKeys(isGamepad ? "A" : "Spazio");
                     break;
                 case Goal.Match:

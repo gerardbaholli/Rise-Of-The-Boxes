@@ -4,6 +4,8 @@
     --ink: #22302F;
     --ink-faint: rgba(34, 48, 47, 0.3);
     --mist: #EAF0EC;
+    --attention: #8A4B00;
+    --critical: #A5321E;
     --light-font: url("project://database/Assets/_Project/Art/Fonts/Jost-Light.ttf");
     --regular-font: url("project://database/Assets/_Project/Art/Fonts/Jost-Regular.ttf");
     --medium-font: url("project://database/Assets/_Project/Art/Fonts/Jost-Medium.ttf");
@@ -62,4 +64,62 @@
 
 .unity-base-slider__dragger-border {
     display: none;
+}
+
+/* Pieces of both HUD and pages. */
+
+/* The part of the screen where the text can stay. ScreenLayout moves its borders away from notch and rounded corners. */
+.frame {
+    position: absolute;
+    left: 0;
+    top: 0;
+    right: 0;
+    bottom: 0;
+}
+
+.key {
+    min-width: 34px;
+    height: 34px;
+    padding: 0 8px;
+    border-width: 1.5px;
+    border-color: var(--ink);
+    border-radius: 3px;
+    -unity-font-definition: var(--medium-font);
+    font-size: 17px;
+    -unity-text-align: middle-center;
+}
+
+/* Buttons of the gamepad. */
+.key--round {
+    width: 34px;
+    padding: 0;
+    border-radius: 17px;
+}
+
+.key--menu {
+    align-items: center;
+    justify-content: center;
+}
+
+.key__line {
+    width: 40%;
+    height: 2px;
+    margin: 1.5px 0;
+    background-color: var(--ink);
+}
+
+/* A flat ball: disc and symbol take their colours from the material of the real one. */
+.ball {
+    background-image: url("project://database/Assets/_Project/Art/Textures/Hud_Disco.png");
+    background-size: contain;
+}
+
+.ball__symbol {
+    flex-grow: 1;
+    background-size: contain;
+}
+
+/* Out of sight, but it keeps its place. */
+.is-absent {
+    visibility: hidden;
 }

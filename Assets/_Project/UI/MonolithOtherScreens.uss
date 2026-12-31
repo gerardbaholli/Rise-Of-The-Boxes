@@ -1,0 +1,654 @@
+/* HUD and pages away from the monitor: phone and tablet upright (layout--tall), phone on its side (layout--low), television
+   (device--console). ScreenLayout writes the classes. On phones a unit is about one point, a little less on the smallest: nothing to touch is
+   smaller than 48.
+   "frame" already keeps the margins, also around notch and rounded corners: 0 is where the text starts. */
+
+/* Fingers: no names of keys, and nothing that only answers to a mouse. */
+.input--touch .lesson__commands > .key {
+    display: none;
+}
+
+.input--touch .choice,
+.input--touch .link {
+    min-width: 48px;
+}
+
+/* A tablet on its side has the measures of the monitor, made smaller. */
+.layout--wide.input--touch .choice,
+.layout--wide.input--touch .link {
+    min-width: 56px;
+    min-height: 56px;
+}
+
+.layout--wide.device--handheld .settings {
+    width: 470px;
+}
+
+/* ------------------------------------------------------------------ Upright: HUD */
+
+.layout--tall .haze--left,
+.layout--tall .haze--right {
+    display: none;
+}
+
+.layout--tall .haze--bottom {
+    display: flex;
+    left: 0;
+    right: 0;
+    height: 160px;
+    background-image: url("project://database/Assets/_Project/Art/Textures/Schermate_FoschiaBassa.png");
+    background-size: 100% 280px;
+    background-position: top;
+    background-repeat: no-repeat;
+}
+
+.layout--tall .score,
+.layout--low .score {
+    left: 0;
+    top: -11px;
+}
+
+.layout--tall .score__number {
+    font-size: 44px;
+    letter-spacing: -0.5px;
+}
+
+.layout--tall .score__best,
+.layout--low .score__best {
+    margin-top: -9px;
+    font-size: 15px;
+}
+
+/* At the side of the best score: below it there is the crown. */
+.layout--tall .score__gain,
+.layout--low .score__gain {
+    position: absolute;
+    left: 100%;
+    bottom: -1px;
+    margin-top: 0;
+    margin-left: 14px;
+    font-size: 17px;
+}
+
+.layout--tall .small,
+.layout--low .small {
+    font-size: 15px;
+}
+
+.layout--tall .aside,
+.layout--low .aside {
+    bottom: -4px;
+}
+
+.layout--tall .aside--left,
+.layout--low .aside--left {
+    left: 0;
+}
+
+.layout--tall .aside--right,
+.layout--low .aside--right {
+    right: 0;
+}
+
+.layout--tall .hint,
+.layout--low .hint {
+    margin-bottom: 12px;
+}
+
+.layout--tall .hint__text,
+.layout--low .hint__text {
+    margin-right: 14px;
+    font-size: 16px;
+}
+
+.layout--tall .balls__one {
+    margin-right: 18px;
+}
+
+.layout--tall .ball--now {
+    width: 50px;
+    height: 50px;
+    margin-bottom: 3px;
+}
+
+.layout--tall .ball--next {
+    width: 34px;
+    height: 34px;
+    margin-bottom: 3px;
+}
+
+/* The scale lies down: from left to right, with the number above and the next row below. */
+.layout--tall .aside--right,
+.layout--low .aside--right {
+    padding-top: 30px;
+    padding-bottom: 7px;
+}
+
+.layout--tall .ticks,
+.layout--low .ticks {
+    flex-direction: row;
+    align-items: flex-end;
+    height: 16px;
+}
+
+.layout--tall .tick,
+.layout--low .tick {
+    width: 4px;
+    height: 9px;
+    margin-top: 0;
+    margin-left: 4px;
+    opacity: 0.35;
+}
+
+.layout--tall .tick--high,
+.layout--low .tick--high {
+    height: 14px;
+}
+
+.layout--tall .tick--on,
+.layout--low .tick--on {
+    opacity: 1;
+}
+
+.layout--tall .tick--on.tick--high,
+.layout--low .tick--on.tick--high {
+    width: 5px;
+}
+
+.layout--tall .tick--on.tick--top,
+.layout--low .tick--on.tick--top {
+    height: 16px;
+}
+
+.layout--tall .height,
+.layout--low .height {
+    position: absolute;
+    right: 0;
+    top: -6px;
+    margin-top: 0;
+}
+
+.layout--tall .height__number,
+.layout--low .height__number {
+    margin-right: 5px;
+    font-size: 26px;
+}
+
+.layout--tall .height__total,
+.layout--low .height__total {
+    margin-bottom: 4px;
+}
+
+.layout--tall .row,
+.layout--low .row {
+    margin-top: 2px;
+}
+
+.layout--tall .row > .small,
+.layout--low .row > .small {
+    margin-bottom: 0;
+}
+
+.layout--tall .row__number,
+.layout--low .row__number {
+    margin-left: 6px;
+    margin-right: 3px;
+    -unity-font-definition: var(--medium-font);
+    font-size: 15px;
+}
+
+.layout--tall .bar,
+.layout--low .bar {
+    position: absolute;
+    right: 0;
+    bottom: 4px;
+    width: 100px;
+    margin-top: 0;
+}
+
+.layout--tall .bar__track,
+.layout--low .bar__track {
+    opacity: 0.3;
+}
+
+/* ------------------------------------------------------------------ Upright: pages. The text lies on the mist at the bottom. */
+
+.layout--tall .veil {
+    top: auto;
+    right: 0;
+    width: auto;
+    height: 424px;
+    background-image: url("project://database/Assets/_Project/Art/Textures/Schermate_FoschiaBassa.png");
+    -unity-slice-top: 46;
+    -unity-slice-bottom: 1;
+    -unity-slice-left: 0;
+    -unity-slice-right: 0;
+    -unity-slice-scale: 3px;
+    transition-property: opacity, height;
+}
+
+.layout--tall .veil--half {
+    height: 296px;
+    opacity: 1;
+}
+
+.layout--tall .veil--lesson {
+    height: 374px;
+    opacity: 1;
+}
+
+.layout--tall .veil--settings {
+    height: 590px;
+}
+
+.layout--tall .page {
+    left: 0;
+    right: 0;
+    width: auto;
+    justify-content: flex-end;
+}
+
+.layout--tall .title {
+    font-size: 40px;
+}
+
+.layout--tall .logo {
+    position: absolute;
+    left: 0;
+    top: 0;
+    width: 238px;
+    height: 147px;
+    margin-bottom: 0;
+}
+
+.layout--tall .list {
+    margin-top: 8px;
+}
+
+.layout--tall .command {
+    min-height: 54px;
+    padding: 0 18px 0 27px;
+    font-size: 24px;
+}
+
+.layout--tall #menuPlay {
+    min-height: 62px;
+    font-size: 30px;
+}
+
+.layout--tall .command--small {
+    min-height: 48px;
+    font-size: 20px;
+}
+
+.layout--tall .mark,
+.layout--low .mark {
+    width: 11px;
+    height: 11px;
+    margin-top: -5px;
+}
+
+.layout--tall .foot,
+.layout--low .foot {
+    position: relative;
+    bottom: auto;
+    margin-top: 8px;
+    font-size: 16px;
+}
+
+.layout--tall .foot__number,
+.layout--low .foot__number {
+    margin-left: 8px;
+    margin-bottom: -2px;
+    font-size: 20px;
+}
+
+.layout--tall .settings {
+    margin-top: 8px;
+}
+
+.layout--tall .setting {
+    margin-bottom: 8px;
+    font-size: 18px;
+}
+
+/* Nothing sticks out of the screen: the line under the finger is enough. */
+.layout--tall .setting > .mark,
+.layout--low .setting > .mark {
+    display: none;
+}
+
+.layout--tall .volume {
+    height: 44px;
+}
+
+.layout--tall .choice {
+    min-height: 48px;
+    margin-right: 28px;
+    font-size: 18px;
+}
+
+.layout--tall .final {
+    margin-top: 8px;
+    font-size: 17px;
+}
+
+.layout--tall .final__number {
+    margin-top: -20px;
+    margin-bottom: -16px;
+    margin-left: -4px;
+    font-size: 78px;
+    letter-spacing: -1px;
+}
+
+.layout--tall .record,
+.layout--low .record {
+    min-height: 32px;
+    font-size: 17px;
+}
+
+.layout--tall .steps,
+.layout--low .steps {
+    height: 6px;
+    margin-bottom: 12px;
+}
+
+.layout--tall .step,
+.layout--low .step {
+    margin-bottom: 0;
+}
+
+.layout--tall .lesson__title {
+    font-size: 31px;
+}
+
+.layout--tall .lesson__text {
+    margin-top: 6px;
+    font-size: 18px;
+}
+
+.layout--tall .demo,
+.layout--low .demo {
+    height: 44px;
+    margin-top: 12px;
+    margin-bottom: 0;
+}
+
+.layout--tall .demo > .ball,
+.layout--low .demo > .ball {
+    width: 42px;
+    height: 42px;
+}
+
+.layout--tall .lesson__commands {
+    justify-content: space-between;
+    margin-top: 10px;
+}
+
+.layout--tall .link {
+    min-height: 48px;
+    margin-right: 0;
+    font-size: 21px;
+}
+
+.layout--tall .link--quiet,
+.layout--low .link--quiet {
+    margin-left: 0;
+}
+
+.layout--tall .pause,
+.layout--low .pause {
+    right: -12px;
+    top: -5px;
+    width: 48px;
+    height: 48px;
+}
+
+.layout--tall .pause__bar,
+.layout--low .pause__bar {
+    height: 20px;
+}
+
+/* ------------------------------------------------------------------ Phone on its side */
+
+.layout--low .score__number {
+    font-size: 42px;
+    letter-spacing: -0.5px;
+}
+
+.layout--low .balls__one {
+    margin-right: 16px;
+}
+
+.layout--low .ball--now {
+    width: 46px;
+    height: 46px;
+    margin-bottom: 3px;
+}
+
+.layout--low .ball--next {
+    width: 32px;
+    height: 32px;
+    margin-bottom: 3px;
+}
+
+.layout--low .page {
+    left: 0;
+    width: 300px;
+}
+
+.layout--low .title {
+    font-size: 32px;
+}
+
+.layout--low .logo {
+    width: 178px;
+    height: 110px;
+    margin-bottom: 14px;
+}
+
+.layout--low .list {
+    margin-top: 10px;
+}
+
+.layout--low .command {
+    min-height: 48px;
+    padding: 0 18px 0 27px;
+    font-size: 22px;
+}
+
+.layout--low #menuPlay {
+    font-size: 26px;
+}
+
+.layout--low .settings {
+    margin-top: 4px;
+}
+
+.layout--low .setting {
+    margin-bottom: 0;
+    font-size: 17px;
+}
+
+.layout--low .volume {
+    height: 36px;
+}
+
+.layout--low .choice {
+    min-height: 48px;
+    margin-right: 24px;
+    font-size: 17px;
+}
+
+.layout--low .list--pair {
+    flex-direction: row;
+    margin-top: 0;
+}
+
+.layout--low .command--small {
+    min-height: 48px;
+    font-size: 17px;
+}
+
+.layout--low .final {
+    margin-top: 2px;
+    font-size: 16px;
+}
+
+.layout--low .final__number {
+    margin-top: -16px;
+    margin-bottom: -14px;
+    margin-left: -3px;
+    font-size: 60px;
+    letter-spacing: -1px;
+}
+
+.layout--low .lesson__title {
+    font-size: 27px;
+}
+
+.layout--low .lesson__text {
+    margin-top: 4px;
+    font-size: 16px;
+}
+
+.layout--low .lesson__commands {
+    justify-content: space-between;
+    margin-top: 6px;
+}
+
+.layout--low .link {
+    min-height: 48px;
+    margin-right: 0;
+    font-size: 19px;
+}
+
+/* ------------------------------------------------------------------ Slider for a finger */
+
+.layout--tall .unity-base-slider__dragger,
+.layout--low .unity-base-slider__dragger {
+    width: 26px;
+    height: 26px;
+}
+
+/* ------------------------------------------------------------------ Television: read from the sofa, inside the 5% that every set shows */
+
+.device--console .score {
+    left: 114px;
+    top: 58px;
+}
+
+.device--console .score__number {
+    font-size: 93px;
+}
+
+.device--console .score__best {
+    margin-top: -18px;
+    font-size: 31px;
+}
+
+.device--console .score__gain {
+    font-size: 34px;
+}
+
+.device--console .small {
+    font-size: 28px;
+}
+
+.device--console .aside {
+    bottom: 66px;
+}
+
+.device--console .aside--left {
+    left: 114px;
+}
+
+.device--console .aside--right {
+    right: 114px;
+}
+
+.device--console .hint__text {
+    font-size: 28px;
+}
+
+.device--console .key--round {
+    width: 46px;
+    height: 46px;
+    border-radius: 23px;
+    font-size: 26px;
+}
+
+.device--console .pause-hint {
+    position: absolute;
+    right: 114px;
+    top: 69px;
+    display: flex;
+    flex-direction: row;
+    align-items: center;
+}
+
+.device--console .pause-hint > .hint__text {
+    margin-right: 0;
+    margin-left: 14px;
+}
+
+.device--console .pause {
+    display: none;
+}
+
+.device--console .balls__one {
+    margin-right: 34px;
+}
+
+.device--console .ball--now {
+    width: 99px;
+    height: 99px;
+}
+
+.device--console .ball--next {
+    width: 66px;
+    height: 66px;
+}
+
+.device--console .tick {
+    height: 4px;
+    margin-top: 8px;
+}
+
+.device--console .height__number {
+    margin-right: 7px;
+    font-size: 48px;
+}
+
+.device--console .height__total {
+    margin-bottom: 8px;
+}
+
+.device--console .row > .small {
+    margin-bottom: 0;
+}
+
+.device--console .row__number {
+    font-size: 28px;
+    -unity-font-definition: var(--medium-font);
+}
+
+.device--console .lesson__text,
+.device--console .setting,
+.device--console .choice,
+.device--console .record,
+.device--console .final,
+.device--console .foot,
+.device--console .command--small,
+.device--console .link {
+    font-size: 28px;
+}
+
+.device--console .foot {
+    bottom: 60px;
+}
+
+.device--console .page--lesson {
+    left: 114px;
+    width: 480px;
+}

@@ -11,7 +11,9 @@ public class CameraController : MonoBehaviour
         float rotationAmount = -GameInput.Rotation * rotationSpeed * Time.deltaTime;
 
         if (rotationAmount != 0f)
-            transform.RotateAround(tower.transform.position, Vector3.up, rotationAmount);
+            Turn(rotationAmount);
     }
 
+    /// <summary>Degrees around the tower. With a positive angle the front of the tower moves to the right.</summary>
+    public void Turn(float degrees) => transform.RotateAround(tower.transform.position, Vector3.up, degrees);
 }

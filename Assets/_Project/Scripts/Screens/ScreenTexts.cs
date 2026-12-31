@@ -12,36 +12,52 @@ namespace RiseOfTheBoxes.Monolith
         public const string Next = "Avanti";
         public const string StartPlaying = "Inizia a giocare";
 
-        /// <summary>Title, text for the keyboard, text for the gamepad.</summary>
-        public static readonly (string Title, string Keyboard, string Gamepad)[] Lessons =
+        /// <summary>Title, text for the keyboard, text for the gamepad, text for the finger.</summary>
+        private static readonly (string Title, string Keys, string Gamepad, string Touch)[] Lessons =
         {
             ("Gira intorno alla torre",
                 "Tieni premuto A o D. La colonna davanti a te è quella attiva.",
-                "Muovi la levetta sinistra. La colonna davanti a te è quella attiva."),
+                "Muovi la levetta sinistra. La colonna davanti a te è quella attiva.",
+                "Fai scorrere il dito a destra o a sinistra. La colonna davanti a te è quella attiva."),
             ("La sfera parte da sola",
-                "Cade nella colonna davanti a te. Ne scende una sola alla volta.",
-                "Cade nella colonna davanti a te. Ne scende una sola alla volta."),
+                "Cade nella colonna davanti a te. Ne scende una sola alla volta.", null, null),
             ("Abbina colore e simbolo",
-                "Se la cornice è chiusa, la sfera spezza quel cubo e tutti gli uguali che si toccano. Se è aperta, diventa un cubo in più.",
-                "Se la cornice è chiusa, la sfera spezza quel cubo e tutti gli uguali che si toccano. Se è aperta, diventa un cubo in più."),
+                "Se la cornice è chiusa, la sfera spezza quel cubo e tutti gli uguali che si toccano. Se è aperta, diventa un cubo in più.", null, null),
             ("Cambia idea in volo",
-                "Mentre la sfera scende puoi ancora girare e scegliere un’altra colonna.",
-                "Mentre la sfera scende puoi ancora girare e scegliere un’altra colonna."),
+                "Mentre la sfera scende puoi ancora girare e scegliere un’altra colonna.", null, null),
             ("Falla scendere subito",
                 "Premi Spazio: la sfera accelera e resta nella sua colonna, anche se giri.",
-                "Premi il tasto in basso: la sfera accelera e resta nella sua colonna, anche se giri."),
+                "Premi il tasto in basso: la sfera accelera e resta nella sua colonna, anche se giri.",
+                "Fai scorrere il dito verso il basso: la sfera accelera e resta nella sua colonna, anche se giri."),
             ("Tieni libera la cima",
-                "Ogni {0} secondi sale una riga. Quando una colonna supera l’anello, la partita finisce.",
-                "Ogni {0} secondi sale una riga. Quando una colonna supera l’anello, la partita finisce.")
+                "Ogni {0} secondi sale una riga. Quando una colonna supera l’anello, la partita finisce.", null, null)
         };
 
-        public static string Lesson(int index, bool isGamepad, float rowInterval)
+        public static string LessonTitle(int index) => Lessons[index].Title;
+
+        /// <summary>Without words of its own, a gamepad or a finger gets the ones of the keyboard.</summary>
+        public static string Lesson(int index, InputScheme scheme, float rowInterval)
         {
-            string text = isGamepad ? Lessons[index].Gamepad : Lessons[index].Keyboard;
-            return string.Format(Italian, text, rowInterval.ToString("0.#", Italian));
+            string text = scheme switch
+            {
+                InputScheme.Gamepad => Lessons[index].Gamepad,
+                InputScheme.Touch => Lessons[index].Touch,
+                _ => null
+            };
+
+            return string.Format(Italian, text ?? Lessons[index].Keys, rowInterval.ToString("0.#", Italian));
         }
 
         public static string Number(int value) => value.ToString("#,0", Italian);
+
+        /// <summary>A number that changes under the eyes of the player: every digit is this wide, in parts of the size of the text. The dots are not.</summary>
+        public static string SteadyNumber(int value, float digit)
+        {
+            string open = "<mspace=" + digit.ToString(CultureInfo.InvariantCulture) + "em>";
+            return open + Number(value).Replace(".", "</mspace>." + open) + "</mspace>";
+        }
+
+        public static string Gain(int points, int blocks) => blocks > 1 ? "+" + Number(points) + " catena di " + blocks : "+" + Number(points);
 
         public static string BestBefore(int best) => "Prima era " + Number(best);
 

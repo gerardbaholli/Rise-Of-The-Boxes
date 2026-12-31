@@ -1,0 +1,230 @@
+/* What is seen during a game, at the sides of the tower. Sizes are pixels at 1920x1080. The other screens are in
+   MonolithOtherScreens.uss. Labels are as high as a line of the font (1.445 times its size): the negative margins bring them together. */
+.hud {
+    position: absolute;
+    left: 0;
+    top: 0;
+    right: 0;
+    bottom: 0;
+}
+
+/* Mist in the corners, under the text. The script gives it the colour of the palette. */
+.haze {
+    position: absolute;
+    bottom: 0;
+    background-size: 100% 100%;
+}
+
+.haze--left {
+    left: 0;
+    width: 40.6%;
+    height: 64.8%;
+    background-image: url("project://database/Assets/_Project/Art/Textures/Hud_FoschiaSinistra.png");
+}
+
+.haze--right {
+    right: 0;
+    width: 36%;
+    height: 62%;
+    background-image: url("project://database/Assets/_Project/Art/Textures/Hud_FoschiaDestra.png");
+}
+
+.haze--bottom {
+    display: none;
+}
+
+.score {
+    position: absolute;
+    left: 60px;
+    top: 27px;
+    align-items: flex-start;
+}
+
+.score__number {
+    -unity-font-definition: var(--light-font);
+    font-size: 76px;
+    letter-spacing: -0.8px;
+}
+
+.score__best {
+    margin-top: -14px;
+    font-size: 22px;
+}
+
+.score__gain {
+    margin-top: 8px;
+    font-size: 26px;
+    opacity: 0;
+}
+
+.small {
+    font-size: 18px;
+}
+
+/* Bottom corners */
+.aside {
+    position: absolute;
+    bottom: 51px;
+}
+
+.aside--left {
+    left: 60px;
+    align-items: flex-start;
+}
+
+.aside--right {
+    right: 60px;
+    align-items: flex-end;
+}
+
+.hint {
+    flex-direction: row;
+    align-items: center;
+    margin-bottom: 30px;
+}
+
+.hint > .key {
+    margin-right: 9px;
+}
+
+.hint__text {
+    margin-right: 20px;
+    font-size: 20px;
+}
+
+.hint--pad,
+.input--pad .hint--keys,
+.input--touch .hint,
+.pause-hint {
+    display: none;
+}
+
+.input--pad .hint--pad {
+    display: flex;
+}
+
+.balls {
+    flex-direction: row;
+    align-items: flex-end;
+}
+
+.balls__one {
+    align-items: flex-start;
+    margin-right: 26px;
+}
+
+.ball--now {
+    width: 84px;
+    height: 84px;
+    margin: 0 0 5px 0;
+}
+
+.ball--next {
+    width: 54px;
+    height: 54px;
+    margin: 0 0 5px 0;
+}
+
+/* One sign for each row, the lowest at the bottom. Ten rows ask for attention, twelve are critical: length and colour say it together. */
+.ticks {
+    flex-direction: column-reverse;
+    align-items: flex-end;
+}
+
+.tick {
+    width: 26px;
+    height: 3px;
+    margin-top: 7px;
+    background-color: var(--ink);
+    opacity: 0.45;
+    transition-property: width, height, opacity, background-color;
+    transition-duration: 0.25s;
+    transition-timing-function: ease-out-cubic;
+}
+
+.tick--high {
+    width: 34px;
+}
+
+.tick--on {
+    width: 44px;
+    opacity: 1;
+}
+
+.tick--on.tick--high {
+    width: 56px;
+    background-color: var(--attention);
+}
+
+.tick--on.tick--top {
+    width: 64px;
+    background-color: var(--critical);
+}
+
+.bar {
+    width: 44px;
+    height: 3px;
+    margin-top: 13px;
+}
+
+.bar__track,
+.bar__fill {
+    position: absolute;
+    left: 0;
+    top: 0;
+    right: 0;
+    bottom: 0;
+    background-color: var(--ink);
+}
+
+.bar__track {
+    opacity: 0.45;
+}
+
+/* The script changes its scale: it grows from the right. */
+.bar__fill {
+    transform-origin: right;
+}
+
+.line {
+    flex-direction: row;
+    align-items: flex-end;
+}
+
+.height {
+    margin-top: 12px;
+}
+
+.height__number {
+    margin-right: 4px;
+    font-size: 30px;
+}
+
+.height__total {
+    margin-bottom: 4px;
+}
+
+.height--attention {
+    color: var(--attention);
+}
+
+.height--critical {
+    color: var(--critical);
+}
+
+.height--critical > .height__total {
+    -unity-font-definition: var(--medium-font);
+}
+
+.row {
+    margin-top: -2px;
+}
+
+.row > .small {
+    margin-bottom: 2px;
+}
+
+.row__number {
+    margin-left: 12px;
+    font-size: 24px;
+}
