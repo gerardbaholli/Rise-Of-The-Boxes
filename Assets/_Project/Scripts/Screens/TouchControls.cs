@@ -6,8 +6,9 @@ using Device = UnityEngine.Device;
 namespace RiseOfTheBoxes.Monolith
 {
     /// <summary>
-    /// Plays with one finger. Sideways the tower follows the finger and stops with a column in front; a swipe down is the fast fall.
-    /// The rules do not know about fingers: the camera turns and the fast fall is asked for, as with the keys.
+    /// Plays with one finger. Sideways the tower follows the finger and stops with a column in front; a swipe down launches the ball, a second one
+    /// makes it fall fast. The rules do not know about fingers: the camera turns and the ball is asked for, as with the keys.
+    /// It also keeps from the ball the clicks of the mouse that are for a command of the page.
     /// </summary>
     [DefaultExecutionOrder(-40)]
     [DisallowMultipleComponent]
@@ -25,6 +26,9 @@ namespace RiseOfTheBoxes.Monolith
 
         /// <summary>A swipe that starts in the middle of a turn has to be this quick, in seconds.</summary>
         private const float SwipeTime = 0.15f;
+
+        /// <summary>Some computers with a touch screen send a click after a finger, within this time in seconds.</summary>
+        private const float ClickAfterTouch = 0.5f;
 
         // How the last degrees are covered when the finger leaves: quickly from far away, softly at the end.
         private const float SettleRate = 12f;
@@ -49,9 +53,12 @@ namespace RiseOfTheBoxes.Monolith
         private Vector2 swipeStart;
         private float swipeAge;
         private float degreesLeft;
+        private float touchTime = float.NegativeInfinity;
 
         private void Update()
         {
+            SortClick();
+
             if (!GameInput.CanPlay)
             {
                 isTracking = false;
@@ -75,12 +82,26 @@ namespace RiseOfTheBoxes.Monolith
                 TurnTower();
         }
 
-        private static bool NoteTouch()
+        private void SortClick()
+        {
+            Mouse mouse = Mouse.current;
+
+            if (mouse == null || !mouse.leftButton.wasPressedThisFrame)
+                return;
+
+            if (Time.unscaledTime - touchTime < ClickAfterTouch || IsOnCommand(ToPanel(mouse.position.ReadValue())))
+                GameInput.IgnoreClick();
+        }
+
+        private bool NoteTouch()
         {
             bool isTouched = Touchscreen.current != null && Touchscreen.current.primaryTouch.press.isPressed;
 
             if (isTouched)
+            {
+                touchTime = Time.unscaledTime;
                 GameInput.NoteTouch();
+            }
 
             return isTouched;
         }

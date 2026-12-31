@@ -4,9 +4,9 @@
 
 1. Apri `Assets/_Project/Scenes/MonolithScene`.
 2. Premi Play: si apre il menu. La prima volta **Gioca** porta al tutorial, poi direttamente alla partita.
-3. In partita la sfera parte da sola. A e D girano, Spazio fa scendere in fretta la sfera nella colonna scelta, Esc o P mettono in pausa, R ricomincia dopo la fine. Con il gamepad: levetta sinistra, tasto in basso (A su Xbox) e Start per la pausa.
+3. In partita la sfera parte quando lo decidi tu. A e D girano, Spazio o il clic sinistro la lanciano nella colonna davanti a te. Premendo di nuovo mentre cade, accelera e resta in quella colonna. Esc o P mettono in pausa, R ricomincia dopo la fine. Con il gamepad: levetta sinistra, tasto in basso (A su Xbox) e Start per la pausa.
 4. Nelle pagine si usano il mouse, le frecce con Invio o Spazio, oppure il gamepad. Esc (tasto a destra sul gamepad) torna indietro.
-5. Con le dita: scorri a destra o a sinistra e la torre segue il dito, scorri verso il basso per far scendere in fretta la sfera, tocca il segno in alto a destra per la pausa.
+5. Con le dita: scorri a destra o a sinistra e la torre segue il dito, scorri verso il basso per lanciare la sfera e di nuovo per farla accelerare, tocca il segno in alto a destra per la pausa.
 
 Per giocare subito, senza menu e tutorial, disattiva l'oggetto `Screens` in `--- INTERFACE`.
 
@@ -69,7 +69,7 @@ Per vedere le altre disposizioni nell'Editor:
 | Testi del tutorial e della fine partita | `Scripts/Screens/ScreenTexts.cs` |
 | Suoni | file in `Audio`, assegnati al componente `MonolithSounds`, nella scena |
 | Tasti e gamepad | `Settings/GameControls.inputactions` (doppio clic per aprirlo) |
-| Attesa tra una sfera e l'altra, velocità con Spazio | componente `BulletManager`, nella scena |
+| Attesa prima di poter lanciare di nuovo, velocità della sfera accelerata | componente `BulletManager`, nella scena |
 | Schegge, segni di mira | componenti `ImpactDirector` e `MonolithDirector`, nella scena |
 
 `GameControls.cs` lo scrive Unity da solo a partire da `GameControls.inputactions`: non va modificato a mano.

@@ -29,8 +29,9 @@
                     <ui:Label text="L" class="key key--round hint--pad" picking-mode="Ignore" />
                     <ui:Label text="gira" class="hint__text" picking-mode="Ignore" />
                     <ui:Label text="Spazio" class="key hint--keys" picking-mode="Ignore" />
+                    <ui:Label text="Clic" class="key hint--keys" picking-mode="Ignore" />
                     <ui:Label text="A" class="key key--round hint--pad" picking-mode="Ignore" />
-                    <ui:Label text="accelera" class="hint__text" picking-mode="Ignore" />
+                    <ui:Label text="lancia" class="hint__text" picking-mode="Ignore" />
                 </ui:VisualElement>
                 <ui:VisualElement name="balls" class="balls" picking-mode="Ignore">
                     <ui:VisualElement class="balls__one" picking-mode="Ignore">

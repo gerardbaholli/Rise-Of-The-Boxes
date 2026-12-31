@@ -13,17 +13,17 @@ public class BulletManager : MonoRegistrable
     [Tooltip("Facoltativo. Se assegnato, il colore della sfera viene estratto prima del lancio e si conosce anche quella successiva. Vuoto: colore estratto al lancio.")]
     [SerializeField] private ColoredMaterialListSO previewColorList;
 
-    [Tooltip("Secondi prima della prima sfera della partita.")]
-    [SerializeField] private float firstLaunchDelay = 1f;
-
-    [Tooltip("Secondi tra la fine di un impatto, animazione compresa, e la sfera successiva.")]
+    [Tooltip("Secondi tra la fine di un impatto, animazione compresa, e il momento in cui si può lanciare la sfera successiva.")]
     [SerializeField] private float launchDelay = 0.25f;
 
-    [Tooltip("Velocità della sfera dopo aver premuto Spazio, in celle al secondo. Più veloce di 25 potrebbe attraversare cubi e pavimento.")]
+    [Tooltip("Velocità della sfera quando si preme di nuovo mentre cade, in celle al secondo. Più veloce di 25 potrebbe attraversare cubi e pavimento.")]
     [SerializeField, Range(5f, 25f)] private float fastFallSpeed = 20f;
 
-    [Tooltip("Dopo Spazio la sfera resta nella sua colonna: girando si mira già con la prossima. Spento: la sfera segue ancora la colonna attiva.")]
+    [Tooltip("Quando accelera, la sfera resta nella sua colonna: girando si mira già con la prossima. Spento: la sfera segue ancora la colonna attiva.")]
     [SerializeField] private bool lockColumnOnFastFall = true;
+
+    // A press that comes a moment too early still counts. Shorter than launchDelay: a press meant for the ball that has just landed does not launch the next one.
+    private const float EarlyPressTime = 0.15f;
 
     private GridSystem gridSystem;
     private GameManager gameManager;
@@ -40,11 +40,12 @@ public class BulletManager : MonoRegistrable
     /// <summary>The ball in flight, or null.</summary>
     public BaseBullet CurrentBullet => isBulletRunning ? currentBullet : null;
 
-    /// <summary>True when nothing prevents the next launch.</summary>
+    /// <summary>True when nothing prevents the player from launching, apart from the short delay after an impact.</summary>
     public bool CanShoot => !IsLaunchHeld && !isBulletRunning && gameManager != null && !gameManager.IsProgressHeld && gameManager.GetGameState() == GameManager.GameState.Running;
 
     private bool isBulletRunning = false;
     private float launchTimer;
+    private float pressTime = float.NegativeInfinity;
     private BaseBullet currentBullet;
     //private bool isGamePaused = false;
 
@@ -57,7 +58,6 @@ public class BulletManager : MonoRegistrable
     {
         gridSystem = ServiceLocator.Get<GridSystem>();
         gameManager = ServiceLocator.Get<GameManager>();
-        launchTimer = firstLaunchDelay;
 
         //gameManager.OnGameStateChanged += GameManager_OnGameStateChanged;
 
@@ -76,8 +76,13 @@ public class BulletManager : MonoRegistrable
 
     private void Update()
     {
-        // One press is enough until the ball lands. Without a ball in flight it does nothing, so the next one is never dropped by mistake.
-        if (GameInput.FastFallPressed && isBulletRunning && currentBullet != null)
+        if (!GameInput.ShootPressed)
+            return;
+
+        // The first press launches, the second one makes the ball fall fast until it lands.
+        if (!isBulletRunning)
+            pressTime = Time.time;
+        else if (currentBullet != null)
             currentBullet.StartFastFall(fastFallSpeed, lockColumnOnFastFall);
     }
 
@@ -88,11 +93,12 @@ public class BulletManager : MonoRegistrable
 
         launchTimer -= Time.deltaTime;
 
-        if (launchTimer <= 0f)
-        {
-            launchTimer = launchDelay;
-            ShootBullet();
-        }
+        if (launchTimer > 0f || Time.time - pressTime > EarlyPressTime)
+            return;
+
+        pressTime = float.NegativeInfinity;
+        launchTimer = launchDelay;
+        ShootBullet();
     }
 
     private void ShootBullet()

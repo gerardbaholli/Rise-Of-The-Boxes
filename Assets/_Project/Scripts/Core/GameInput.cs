@@ -17,12 +17,14 @@ public static class GameInput
     private static bool isPlayBlocked;
     private static int lastBlockedFrame = -1;
     private static int swipeFrame = -1;
+    private static int ignoredClickFrame = -1;
 
     /// <summary>From -1 (A, stick to the left) to 1 (D, stick to the right). 0 when nothing or both keys are pressed.</summary>
     public static float Rotation => CanPlay ? controls.Gameplay.Rotate.ReadValue<float>() : 0f;
 
-    /// <summary>True only in the frame in which the button goes down, or the finger has just swiped down.</summary>
-    public static bool FastFallPressed => CanPlay && (controls.Gameplay.FastFall.WasPressedThisFrame() || swipeFrame == Time.frameCount);
+    /// <summary>Launches the ball and, while it falls, makes it fall fast. True only in the frame in which the button goes down, or the finger has just swiped down.</summary>
+    public static bool ShootPressed => CanPlay &&
+        (swipeFrame == Time.frameCount || controls.Gameplay.Shoot.WasPressedThisFrame() && ignoredClickFrame != Time.frameCount);
 
     /// <summary>True only in the frame in which the button goes down.</summary>
     public static bool RestartPressed => controls != null && controls.Gameplay.Restart.WasPressedThisFrame();
@@ -33,21 +35,24 @@ public static class GameInput
 
     public static bool NextPressed => controls != null && controls.Screens.Next.WasPressedThisFrame();
 
-    /// <summary>On the pages the key of the fast fall gives the marked command, like Enter. The button of the gamepad already does it by itself.</summary>
-    public static bool ConfirmPressed => controls != null && isPlayBlocked && controls.Gameplay.FastFall.WasPressedThisFrame() &&
-        controls.Gameplay.FastFall.activeControl?.device is Keyboard;
+    /// <summary>On the pages the key that launches the ball gives the marked command, like Enter. Mouse and gamepad already do it by themselves.</summary>
+    public static bool ConfirmPressed => controls != null && isPlayBlocked && controls.Gameplay.Shoot.WasPressedThisFrame() &&
+        controls.Gameplay.Shoot.activeControl?.device is Keyboard;
 
     /// <summary>The last kind of control that was used.</summary>
     public static InputScheme Scheme { get; private set; }
 
-    /// <summary>The finger asks for the fast fall. It counts for this frame only, like a key.</summary>
+    /// <summary>The finger asks for the ball. It counts for this frame only, like a key.</summary>
     public static void SwipeDown() => swipeFrame = Time.frameCount;
+
+    /// <summary>The click of this frame is for a command of the page, not for the ball.</summary>
+    public static void IgnoreClick() => ignoredClickFrame = Time.frameCount;
 
     /// <summary>A finger is on the screen.</summary>
     public static void NoteTouch() => Scheme = InputScheme.Touch;
 
-    /// <summary>While a page is open, rotation and fast fall do nothing. They work again from the frame after the page is closed,
-    /// so the button that closes it does not also drop the ball.</summary>
+    /// <summary>While a page is open, rotation and launch do nothing. They work again from the frame after the page is closed,
+    /// so the button that closes it does not also launch the ball.</summary>
     public static bool IsPlayBlocked
     {
         get => isPlayBlocked;
@@ -73,6 +78,7 @@ public static class GameInput
         isPlayBlocked = false;
         lastBlockedFrame = -1;
         swipeFrame = -1;
+        ignoredClickFrame = -1;
         Scheme = UnityEngine.Device.SystemInfo.deviceType == DeviceType.Handheld ? InputScheme.Touch : InputScheme.Keys;
         InputSystem.onActionChange += InputSystem_OnActionChange;
         Application.quitting += Disable;

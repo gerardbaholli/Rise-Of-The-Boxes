@@ -2694,7 +2694,6 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   bulletListSO: {fileID: 11400000, guid: f39c5535db5206241ac596322ca405cf, type: 2}
   previewColorList: {fileID: 11400000, guid: 323030011d374d34795a8d5cb64e3274, type: 2}
-  firstLaunchDelay: 1
   launchDelay: 0.25
   fastFallSpeed: 20
   lockColumnOnFastFall: 1

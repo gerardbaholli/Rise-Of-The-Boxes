@@ -189,7 +189,7 @@ namespace RiseOfTheBoxes.Monolith
             // A finger has no keys to show: its gestures are drawn over the tower.
             gesture.Show(!isTouch ? GesturePicture.Gesture.None
                 : goal is Goal.Turn or Goal.Shift ? GesturePicture.Gesture.Sideways
-                : goal == Goal.FastFall ? GesturePicture.Gesture.Down : GesturePicture.Gesture.None);
+                : goal is Goal.Land or Goal.FastFall ? GesturePicture.Gesture.Down : GesturePicture.Gesture.None);
 
             switch (goal)
             {
@@ -197,8 +197,9 @@ namespace RiseOfTheBoxes.Monolith
                 case Goal.Shift when !isTouch:
                     AddKeys(isGamepad ? new[] { "Levetta sinistra" } : new[] { "A", "D" });
                     break;
+                case Goal.Land when !isTouch:
                 case Goal.FastFall when !isTouch:
-                    AddKeys(isGamepad ? "A" : "Spazio");
+                    AddKeys(isGamepad ? new[] { "A" } : new[] { "Spazio", "Clic" });
                     break;
                 case Goal.Match:
                     AddBalls();
