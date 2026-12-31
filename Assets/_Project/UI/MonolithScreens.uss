@@ -10,7 +10,7 @@
     top: 0;
     bottom: 0;
     width: 60%;
-    background-image: url("project://database/Assets/_Project/Art/Monolith/Textures/Schermate_Foschia.png");
+    background-image: url("project://database/Assets/_Project/Art/Textures/Schermate_Foschia.png");
     background-size: 100% 100%;
     -unity-background-image-tint-color: var(--mist);
     opacity: 0;
@@ -352,7 +352,7 @@
     width: 56px;
     height: 56px;
     margin-right: 12px;
-    background-image: url("project://database/Assets/_Project/Art/Monolith/Textures/Hud_Disco.png");
+    background-image: url("project://database/Assets/_Project/Art/Textures/Hud_Disco.png");
     background-size: contain;
 }
 

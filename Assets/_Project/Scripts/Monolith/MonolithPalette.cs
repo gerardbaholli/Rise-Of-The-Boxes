@@ -93,17 +93,8 @@ namespace RiseOfTheBoxes.Monolith
         [Tooltip("Quanto schiarire gli smalti sul lato in ombra della torre, perché i colori restino leggibili anche lì.")]
         [Range(0f, 2f)] public float enamelLift = 0.9f;
 
-        [Tooltip("Esposizione lineare. Non agisce dal vivo: si cambia in Volume_Valle, oppure in MonolithLook perché resti quando la scena viene ricostruita.")]
-        public float exposure = 1.36f;
-
-        [Tooltip("Intensità del bagliore. Come l'esposizione, si cambia in Volume_Valle o in MonolithLook.")]
-        public float bloom = 0.2f;
-
-        [Tooltip("Scurimento dei bordi quando non c'è pericolo, usato per calcolare quello del pericolo. Per cambiarlo a riposo: Volume_Valle o MonolithLook.")]
+        [Tooltip("Scurimento dei bordi quando non c'è pericolo, usato per calcolare quello del pericolo. Per cambiarlo a riposo: Volume_Valle.")]
         [Range(0f, 1f)] public float vignette = 0.08f;
-
-        [Tooltip("Saturazione: 1 = invariata. Come l'esposizione, si cambia in Volume_Valle o in MonolithLook.")]
-        public float saturation = 1.06f;
 
         private void OnValidate()
         {

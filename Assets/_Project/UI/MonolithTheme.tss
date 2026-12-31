@@ -4,10 +4,10 @@
     --ink: #22302F;
     --ink-faint: rgba(34, 48, 47, 0.3);
     --mist: #EAF0EC;
-    --light-font: url("project://database/Assets/_Project/Art/Monolith/Fonts/Jost-Light.ttf");
-    --regular-font: url("project://database/Assets/_Project/Art/Monolith/Fonts/Jost-Regular.ttf");
-    --medium-font: url("project://database/Assets/_Project/Art/Monolith/Fonts/Jost-Medium.ttf");
-    --title-font: url("project://database/Assets/_Project/Art/Monolith/Fonts/Marcellus-Regular.ttf");
+    --light-font: url("project://database/Assets/_Project/Art/Fonts/Jost-Light.ttf");
+    --regular-font: url("project://database/Assets/_Project/Art/Fonts/Jost-Regular.ttf");
+    --medium-font: url("project://database/Assets/_Project/Art/Fonts/Jost-Medium.ttf");
+    --title-font: url("project://database/Assets/_Project/Art/Fonts/Marcellus-Regular.ttf");
 
     -unity-font-definition: var(--regular-font);
     font-size: 20px;

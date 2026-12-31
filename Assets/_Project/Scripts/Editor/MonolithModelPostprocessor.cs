@@ -11,7 +11,7 @@ namespace RiseOfTheBoxes.Monolith.EditorTools
     /// </summary>
     public sealed class MonolithModelPostprocessor : AssetPostprocessor
     {
-        public const string ModelsFolder = "Assets/_Project/Art/Monolith/Models/";
+        public const string ModelsFolder = "Assets/_Project/Art/Models/";
 
         // The Particle System Renderer reads the vertices of its mesh on the CPU: this small chip is the only readable model.
         private const string ParticleMesh = "Mark_Chip";

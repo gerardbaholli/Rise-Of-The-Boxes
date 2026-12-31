@@ -8,7 +8,7 @@ namespace RiseOfTheBoxes.Monolith
 {
     /// <summary>
     /// Menu, pause, settings, end of the game and tutorial, made with UI Toolkit over the same scene. It decides when the game runs and
-    /// when it waits; the rules stay in the managers. Without this component the scene starts playing at once, as SampleScene does.
+    /// when it waits; the rules stay in the managers. Without this component the scene starts playing at once.
     /// </summary>
     [DefaultExecutionOrder(40)]
     [DisallowMultipleComponent]
